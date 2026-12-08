@@ -48,5 +48,5 @@ Da bo wiki ostal pregleden, zanesljiv in prijazen do vseh, prosimo, da upošteva
 * **[Katalog PC iger](pc-igre.html)** — Pregled potrjenih, ohranjenih in iskanih slovenskih PC izdaj.
 * **[Katalog sinhroniziranih DVD-jev](dvd-ji.html)** — Preverjeni slovenski naslovi in distributerji.
 * **[Razprave skupnosti (Discussions / Issues)](https://github.com)** — Predlogi za logotip, nove strani in razprave o manjkajočih podatkih.
-* **[Slo-Tech Arhivski Oglas (`t857174`)](https://slo-tech.com/forum/t857174#crta)** • **[Slo-Tech Raziskovalna Tema (`t858904`)](https://slo-tech.com/forum/t858904#crta)**
+
 
