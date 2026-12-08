@@ -1,0 +1,55 @@
+<div style="margin-bottom: 16px; display: flex; gap: 10px; flex-wrap: wrap;">
+  <a href="https://github.com{{ page.path }}" target="_blank" style="padding: 6px 12px; background: #2ea44f; color: #fff; border-radius: 5px; text-decoration: none; font-weight: bold; font-size: 0.9em;">
+    ✏️ Uredi izvorno kodo / Edit Source
+  </a>
+  <a href="https://github.dev{{ page.path }}" target="_blank" style="padding: 6px 12px; background: #1f6feb; color: #fff; border-radius: 5px; text-decoration: none; font-weight: bold; font-size: 0.9em;">
+    🖥️ Uredi vizualno / Edit Visual
+  </a>
+</div>
+
+{% if page.infobox %}
+<table style="float: right; width: 310px; max-width: 100%; margin: 0 0 18px 20px; border: 1px solid #444; border-collapse: collapse; font-size: 0.9em; background: #1e1e24;">
+  <thead>
+    <tr>
+      <th colspan="2" style="background: #2b2d3a; color: #fff; padding: 10px; text-align: center; font-size: 1.05em; border-bottom: 1px solid #444;">
+        {{ page.infobox.title | default: page.title }}
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td colspan="2" style="padding: 10px; text-align: center; border-bottom: 1px solid #444; color: #aaa;">
+        {% if page.infobox.image %}
+          <img src="{{ page.infobox.image }}" alt="{{ page.title }}" style="max-width: 100%; border-radius: 4px;">
+        {% else %}
+          <em>[Naslovnica še ni skenirana / Cover Art Pending 600 DPI Scan]</em>
+        {% endif %}
+      </td>
+    </tr>
+    {% if page.infobox.original_title %}
+    <tr><th style="padding: 7px 10px; text-align: left; border-bottom: 1px solid #333; width: 42%;">Izvirni naslov / Original</th><td style="padding: 7px 10px; border-bottom: 1px solid #333;">{{ page.infobox.original_title }}</td></tr>
+    {% endif %}
+    {% if page.infobox.developer %}
+    <tr><th style="padding: 7px 10px; text-align: left; border-bottom: 1px solid #333;">Razvijalec / Developer</th><td style="padding: 7px 10px; border-bottom: 1px solid #333;">{{ page.infobox.developer }}</td></tr>
+    {% endif %}
+    {% if page.infobox.localizer %}
+    <tr><th style="padding: 7px 10px; text-align: left; border-bottom: 1px solid #333;">Lokalizator / Localizer</th><td style="padding: 7px 10px; border-bottom: 1px solid #333;">{{ page.infobox.localizer }}</td></tr>
+    {% endif %}
+    {% if page.infobox.year %}
+    <tr><th style="padding: 7px 10px; text-align: left; border-bottom: 1px solid #333;">Leto / Year</th><td style="padding: 7px 10px; border-bottom: 1px solid #333;">{{ page.infobox.year }}</td></tr>
+    {% endif %}
+    {% if page.infobox.platform %}
+    <tr><th style="padding: 7px 10px; text-align: left; border-bottom: 1px solid #333;">Platforma / OS</th><td style="padding: 7px 10px; border-bottom: 1px solid #333;">{{ page.infobox.platform }}</td></tr>
+    {% endif %}
+    {% if page.infobox.languages %}
+    <tr><th style="padding: 7px 10px; text-align: left; border-bottom: 1px solid #333;">Jeziki / Languages</th><td style="padding: 7px 10px; border-bottom: 1px solid #333;">{{ page.infobox.languages }}</td></tr>
+    {% endif %}
+    {% if page.infobox.drm %}
+    <tr><th style="padding: 7px 10px; text-align: left; border-bottom: 1px solid #333;">Zaščita / DRM</th><td style="padding: 7px 10px; border-bottom: 1px solid #333;">{{ page.infobox.drm }}</td></tr>
+    {% endif %}
+    {% if page.infobox.status %}
+    <tr><th style="padding: 7px 10px; text-align: left;">Status arhiva</th><td style="padding: 7px 10px;"><strong>{{ page.infobox.status }}</strong></td></tr>
+    {% endif %}
+  </tbody>
+</table>
+{% endif %}
