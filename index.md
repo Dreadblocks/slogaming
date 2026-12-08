@@ -26,7 +26,7 @@ Skozi leta je v Sloveniji izšlo veliko prevedenih in lokaliziranih računalniš
 ## Trenutno stanje in načrti za prihodnost
 
 * **Naslovnice in slike (Cover Art & Scans):** Trenutno na straneh še ni naslovnic škatel, skenov diskov ali posnetkov zaslona – ti bodo dodani postopoma, ko jih skeniramo (v ločljivosti 600 DPI) ali ko jih prispevajo drugi zbiratelji.
-* **Stvari v izdelavi in razprave:** Projekt je v aktivnem razvoju. Med drugim je še treba oblikovati **uradni logotip wikija**, dopolniti bazo podatkov in uskladiti tehnične podrobnosti – vse to lahko skupaj prediskutiramo v **razpravah (Discussions / Issues)** na našem repozitoriju!
+* **Stvari v izdelavi in razprave:** Projekt je v aktivnem razvoju. Med drugim je še treba oblikovati **uradni logotip wikija**, dopolniti bazo podatkov in uskladiti tehnične podrobnosti – vse to lahko skupaj prediskutiramo v **[razpravah skupnosti (Discussions / Issues)](https://github.com)**!
 
 ---
 
@@ -42,9 +42,11 @@ Da bo wiki ostal pregleden, zanesljiv in prijazen do vseh, prosimo, da upošteva
 
 ---
 
-## Glavni razdelki
+## Glavni razdelki in povezave
 
 * **[Vodnik za zbiratelje in ohranjevalce](vodnik.html)** — Kako iskati fizične izvode brez pasti Bolhe, kako prepoznati prave slovenske lokalizacije in kako narediti 1:1 kopije ter 600 DPI skene.
 * **[Katalog PC iger](pc-igre.html)** — Pregled potrjenih, ohranjenih in iskanih slovenskih PC izdaj.
 * **[Katalog sinhroniziranih DVD-jev](dvd-ji.html)** — Preverjeni slovenski naslovi in distributerji.
 * **[Razprave skupnosti (Discussions / Issues)](https://github.com)** — Predlogi za logotip, nove strani in razprave o manjkajočih podatkih.
+* **[Slo-Tech Arhivski Oglas (`t857174`)](https://slo-tech.com/forum/t857174#crta)** • **[Slo-Tech Raziskovalna Tema (`t858904`)](https://slo-tech.com/forum/t858904#crta)**
+
