@@ -22,13 +22,26 @@ nav_order: 91
 <p>Nimate računa? / Don't have an account? <a href="register.html">Registracija / Register</a></p>
 
 <script type="module">
+  function waitForFirebase() {
+    return new Promise((resolve) => {
+      const check = setInterval(() => {
+        if (window.fbFns && window.fbAuth && window.fbDb) {
+          clearInterval(check);
+          resolve();
+        }
+      }, 100);
+    });
+  }
+
   document.getElementById("loginForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const msg = document.getElementById("loginMsg");
+    msg.textContent = "Prijavljanje... / Signing in...";
     let identifier = document.getElementById("loginId").value.trim();
     const pass = document.getElementById("loginPass").value;
 
     try {
+      await waitForFirebase();
       const { signInWithEmailAndPassword, collection, query, where, getDocs } = window.fbFns;
       if (!identifier.includes("@")) {
         const q = query(collection(window.fbDb, "users"), where("usernameLower", "==", identifier.toLowerCase()));
