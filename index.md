@@ -1,37 +1,50 @@
 ---
-title: Glavna stran / Main Page
+title: Glavna stran (Slovenščina)
 layout: home
 nav_order: 1
 ---
 
-# Dobrodošli na SloGaming Wiki / Welcome to SloGaming Wiki
+# Dobrodošli na SloGaming Wiki!
 
-**SloGaming Wiki** je neodvisni arhivski projekt, namenjen dokumentiranju, preverjanju in dolgoročnemu ohranjanju **slovenskih lokaliziranih PC iger** ter **slovensko sinhroniziranih otroških DVD-jev** iz 90-ih in 2000-ih let.
+> **[English version / Angleška različica](en/)**
 
-> *"To, da o neki igri na spletu ni veliko podatkov, še zdaleč ne pomeni, da igra ne obstaja – ideja, da so te izdaje izumrle, je zgolj mit. Na tisoče originalnih izvodov še vedno počiva na podstrešjih, v kleteh in omarah po Sloveniji."*
+Skozi leta je v Sloveniji izšlo veliko prevedenih in lokaliziranih računalniških iger ter sinhroniziranih DVD-jev, vendar so podatki o njih na spletu žal redki in težko dostopni. **SloGaming Wiki** je nastal z namenom, da to spremeni ter zbere preverjene in natančne informacije na enem mestu.
 
----
-
-## Glavni razdelki / Main Sections
-
-* **[Vodnik za zbiratelje in ohranjevalce (Collector Guide)](vodnik.html)** — Zakaj uporabljati Slo-Tech namesto Bolhe, kako prepoznati prave slovenske lokalizacije (*»Celotna igra v slovenščini«*) in kako narediti 1:1 kopije ter 600 DPI skene.
-* **[Katalog PC iger (PC Games Catalog)](pc-igre.html)** — Celoten pregled potrjenih, ohranjenih in iskanih slovenskih PC izdaj (*DZS Multimedija*, *Mladinska knjiga Multimedija*, *Videotop*, *Compedia*, *Tivola*, *ITA PLUS / Klub Joker*).
-* **[Katalog sinhroniziranih DVD-jev (Dubbed DVDs Catalog)](dvd-ji.html)** — Preverjeni slovenski naslovi, distributerji (*Karantanija*, *Video Art*, *Menart*, *Media Film*, *RTL Slovenija*, *Cenex*, *Blitz*) in sinhronizacijske zasedbe.
+> *"To, da o neki igri ali DVD-ju na spletu ni veliko podatkov, še zdaleč ne pomeni, da ne obstaja – ideja, da so te izdaje izumrle, je zgolj mit. Na tisoče originalnih izvodov še vedno počiva na podstrešjih, v kleteh in omarah po Sloveniji."*
 
 ---
 
-## Arhivski standardi / Archival Standards
+## Cilj in namen wikija
 
-Vsak ohranjen naslov v projektu sledi strogim arhivskim pravilom:
-* **1:1 kopije originalnih diskov:** Ustvarjene neposredno iz tovarniških originalov na Windows 7 z ohranjenimi subkanali in zaščito diska (CloneCD `.ccd/.img/.sub` ali ImgBurn `.bin/.cue`) ter preverjene na strojni opremi **Windows 98 / XP / 7**.
-* **600 DPI skeni:** Visokoločljivostni skeni sprednjih in zadnjih strani škatel, knjižic/priročnikov ter samih diskov.
-* **Preverjeni podatki:** Natančno ločevanje izvirnih tujih razvijalcev (*DK Multimedia*, *Compedia*, *Tivola*, *Scholastic*, *ITE Media*) od slovenskih lokalizatorjev (*DZS Multimedija*, *Mladinska knjiga Multimedija*, *Videotop*, *ITA PLUS*).
+* **Dokumentiranje in ohranjanje zgodovine:** Zbiranje popolnih podatkov o slovenskih lokalizacijah PC iger, sinhroniziranih DVD-jih, distributerjih, prevajalcih in letnicah izida.
+* **Dostopnost in preverljivost:** Zagotavljanje zanesljivih virov za zbiratelje, raziskovalce in vse, ki iščejo svoje najljubše naslove iz otroštva.
+* **Sodelovanje skupnosti:** Pomagate lahko tudi vi! Prijava in registracija (preko brezplačnega GitHub računa) sta **popolnoma brezplačni** – na dnu vsake strani kliknite ***»Prijava / Uredi to stran na GitHubu«*** in pošljite svoje dopolnitve.
+* **Skrbnik (Admin) projekta:** **dready2004** (`Aljaž2004`)
 
 ---
 
-## Sodelovanje in urejanje / Contributing & Admin
+## Trenutno stanje in načrti za prihodnost
 
-* **Skrbnik / Admin projekta:** **Aljaž2004 (`Dreadblocks`)**
-* **Prispevki uporabnikov:** Če imate doma originalne škatle, točne letnice izida, imena distributerjev ali skene, se lahko prijavite s svojim brezplačnim **GitHub računom** in na dnu katerekoli strani kliknete ***»Prijava / Uredi to stran na GitHubu«***, da pošljete predlog dopolnitve v pregled skrbniku.
-* **Kontakt in povezave:** [Slo-Tech Arhivski Oglas (`t857174`)](https://slo-tech.com) • [Slo-Tech Raziskovalna Tema (`t858904`)](https://slo-tech.com)
+* **Naslovnice in slike (Cover Art & Scans):** Trenutno na straneh še ni naslovnic škatel, skenov diskov ali posnetkov zaslona – ti bodo dodani postopoma, ko jih skeniramo (v ločljivosti 600 DPI) ali ko jih prispevajo drugi zbiratelji.
+* **Stvari v izdelavi in razprave:** Projekt je v aktivnem razvoju. Med drugim je še treba oblikovati **uradni logotip wikija**, dopolniti bazo podatkov in uskladiti tehnične podrobnosti – vse to lahko skupaj prediskutiramo v **razpravah (Discussions / Issues)** na našem repozitoriju!
 
+---
+
+## Pravila urejanja in prispevanja
+
+Da bo wiki ostal pregleden, zanesljiv in prijazen do vseh, prosimo, da upoštevate naslednja pravila:
+
+1. **Bodite spoštljivi do drugih uporabnikov:** Spoštljiva komunikacija in konstruktivno sodelovanje sta obvezna v vseh urejanjih in razpravah.
+2. **Navedite čim več preverjenih podatkov:** Vključite vse informacije, ki jih poznate o izdaji (slovenski naslov, izvirni naslov, letnico, lokalizatorja, jezike na disku, igralsko/sinhronizacijsko zasedbo itd.).
+3. **Uporabite peskovnik (Sandbox), če imate malo podatkov:** Če o neki igri ali DVD-ju še nimate dovolj informacij, najprej ustvarite osnutek v **peskovniku (Sandbox)**, preden stran objavite v glavnem katalogu.
+4. **Preverite obstoj izdaje in navedite vire:** Prepričajte se, da slovenska izdaja resnično obstaja, in to dokažite s fotografijami škatel/diskov ali viri iz starih revij (npr. *Joker*, *Moj mikro*, *Bim Bam* ipd.). Če dokaza še ni, to jasno označite kot nepreverjeno.
+5. **Vključite podatke in datoteke izvirne različice za primerjavo:** Vedno navedite tudi podatke o izvirni tuji izdaji (razvijalec, izvirni založnik, struktura datotek ali tehnične razlike), da je mogoča jasna primerjava med izvirnikom in slovensko lokalizacijo.
+
+---
+
+## Glavni razdelki
+
+* **[Vodnik za zbiratelje in ohranjevalce](vodnik.html)** — Kako iskati fizične izvode brez pasti Bolhe, kako prepoznati prave slovenske lokalizacije in kako narediti 1:1 kopije ter 600 DPI skene.
+* **[Katalog PC iger](pc-igre.html)** — Pregled potrjenih, ohranjenih in iskanih slovenskih PC izdaj.
+* **[Katalog sinhroniziranih DVD-jev](dvd-ji.html)** — Preverjeni slovenski naslovi in distributerji.
+* **[Razprave skupnosti (Discussions / Issues)](https://github.com)** — Predlogi za logotip, nove strani in razprave o manjkajočih podatkih.
