@@ -42,9 +42,10 @@ To keep the wiki accurate, respectful, and helpful for everyone, please follow t
 
 ---
 
-## Main Sections
+## Main Sections & Links
 
 * **[Collector & Preservation Guide](../vodnik.html)** — How to find physical copies without Bolha's paywalls, spot genuine in-game localizations, and create 1:1 dumps and 600 DPI scans.
 * **[PC Games Catalog](../pc-igre.html)** — Verified, preserved, and wanted Slovenian PC releases.
 * **[Dubbed DVDs Catalog](../dvd-ji.html)** — Verified Slovenian DVD titles and distributors.
 * **[Community Discussions](https://github.com)** — Discuss the wiki logo, missing scans, and new discoveries.
+* **[Slo-Tech Archival Ad (`t857174`)](https://slo-tech.com/forum/t857174#crta)** • **[Slo-Tech Research Thread (`t858904`)](https://slo-tech.com/forum/t858904#crta)**
