@@ -1,0 +1,16 @@
+title: SloGaming Wiki
+description: Arhiv slovenskih lokaliziranih PC iger in sinhroniziranih DVD-jev (1995–2010)
+remote_theme: just-the-docs/just-the-docs@v0.10.1
+plugins:
+  - jekyll-remote-theme
+
+url: "https://github.io"
+baseurl: "/slogaming"
+
+search_enabled: true
+color_scheme: dark
+aux_links:
+  "Slo-Tech Arhivski Oglas":
+    - "https://slo-tech.com"
+  "Slo-Tech Raziskovalna Tema":
+    - "https://slo-tech.com"
