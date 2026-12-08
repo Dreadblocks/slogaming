@@ -11,9 +11,9 @@ search_enabled: true
 color_scheme: dark
 aux_links:
   "Slo-Tech Arhivski Oglas":
-    - "https://slo-tech.com"
+    - "https://slo-tech.com/forum/t857174#crta"
   "Slo-Tech Raziskovalna Tema":
-    - "https://slo-tech.com"
+    - "https://slo-tech.com/forum/t858904#crta"
 
 gh_edit_link: true
 gh_edit_link_text: "Prijava / Uredi to stran na GitHubu (Log in & Edit)"
