@@ -1,0 +1,23 @@
+<script type="module">
+  import { initializeApp } from "https://gstatic.com";
+  import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://gstatic.com";
+  import { getFirestore, doc, setDoc, getDoc, updateDoc, collection, query, where, getDocs } from "https://gstatic.com";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyC-VNIkHHV6dwIrGbhB_3zyLUhreodYJSo",
+    authDomain: "https://firebaseapp.com",
+    projectId: "slogaming-wiki",
+    storageBucket: "slogaming-wiki.firebasestorage.app",
+    messagingSenderId: "890570413390",
+    appId: "1:890570413390:web:2b0e890fb4d2d21e297a1f",
+    measurementId: "G-8FER3PW9J7"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  window.fbAuth = getAuth(app);
+  window.fbDb = getFirestore(app);
+  window.fbFns = {
+    createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut,
+    doc, setDoc, getDoc, updateDoc, collection, query, where, getDocs
+  };
+</script>
