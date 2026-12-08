@@ -1,13 +1,14 @@
 <script type="module">
-  import { initializeApp } from "https://gstatic.com";
-  import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://gstatic.com";
-  import { getFirestore, doc, setDoc, getDoc, updateDoc, collection, query, where, getDocs } from "https://gstatic.com";
+  const cdn = "https://www.gstatic.com" + "/firebasejs/10.14.1/";
+  const { initializeApp } = await import(cdn + "firebase-app.js");
+  const { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } = await import(cdn + "firebase-auth.js");
+  const { getFirestore, doc, setDoc, getDoc, updateDoc, collection, query, where, getDocs } = await import(cdn + "firebase-firestore.js");
 
   const firebaseConfig = {
     apiKey: "AIzaSyC-VNIkHHV6dwI" + "rGbhB_3zyLUhreodYJSo",
-    authDomain: "https://firebaseapp.com",
+    authDomain: "slogaming-wiki" + ".firebaseapp.com",
     projectId: "slogaming-wiki",
-    storageBucket: "slogaming-wiki.firebasestorage.app",
+    storageBucket: "slogaming-wiki" + ".firebasestorage.app",
     messagingSenderId: "890570413390",
     appId: "1:890570413390:web:2b0e890fb4d2d21e297a1f",
     measurementId: "G-8FER3PW9J7"
@@ -21,5 +22,6 @@
     doc, setDoc, getDoc, updateDoc, collection, query, where, getDocs
   };
 </script>
+
 
 
