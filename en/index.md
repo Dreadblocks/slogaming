@@ -4,6 +4,8 @@ layout: home
 nav_order: 2
 ---
 
+![SloGaming Wiki Logo](/slogaming/assets/images/logo.png)
+
 # Welcome to SloGaming Wiki!
 
 > **[Slovenska različica / Slovenian version](../)**
@@ -18,15 +20,15 @@ Throughout the years, Slovenia received many translated and localized PC games a
 
 * **Documenting & Preserving History:** Collecting complete, verified details on Slovenian-localized PC CD-ROMs, dubbed DVDs, localizers, distributors, voice casts, and release years.
 * **Accessibility & Verification:** Providing trustworthy documentation for collectors, preservationists, and players looking to revisit childhood titles.
-* **Community Collaboration:** You can help us too! Signing up and logging in (via a free GitHub account) is **100% free**—simply click ***"Prijava / Uredi to stran na GitHubu (Log in & Edit)"*** at the bottom of any page to submit edits and additions.
+* **Community Collaboration:** You can help us too! **[Registering](../register.html)** and signing in on the wiki is **100% free**—once logged in, simply click ***"➕ Ustvari novo stran / Create New Page"*** at the top to add or edit entries directly on the site.
 * **Wiki Admin:** **dready2004** (`Aljaž2004`)
 
 ---
 
 ## Current Status & Things to Work On
 
-* **Cover Art & Images:** There are currently no cover arts, disc scans, or screenshots uploaded yet—these will be added gradually as physical copies are scanned at 600 DPI or contributed by fellow collectors.
-* **Work in Progress & Discussions:** The wiki is actively growing. Things still to work on include designing the **official wiki logo**, expanding game/DVD entries, and verifying disc data—all of which can be discussed openly on our **[Discussion / Issues board](https://github.com)**!
+* **Cover Art & Images:** The official wiki logo is now live, while game/DVD box covers, disc scans, and screenshots are not uploaded yet—these will be added gradually as physical copies are scanned at 600 DPI or contributed by fellow collectors.
+* **Work in Progress & Discussions:** The wiki is actively growing as we expand game/DVD entries and verify disc data—all of which can be discussed openly on our **[Discussion / Issues board](https://github.com)**!
 
 ---
 
@@ -44,8 +46,9 @@ To keep the wiki accurate, respectful, and helpful for everyone, please follow t
 
 ## Main Sections & Links
 
-* **[Collector & Preservation Guide](../vodnik.html)** — How to find physical copies without Bolha's paywalls, spot genuine in-game localizations, and create 1:1 dumps and 600 DPI scans.
+* **[Collector & Preservation Guide](guide.html)** — How to find physical copies without Bolha's paywalls, spot genuine in-game localizations, and create 1:1 dumps and 600 DPI scans.
 * **[PC Games Catalog](../pc-igre.html)** — Verified, preserved, and wanted Slovenian PC releases.
 * **[Dubbed DVDs Catalog](../dvd-ji.html)** — Verified Slovenian DVD titles and distributors.
-* **[Community Discussions](https://github.com)** — Discuss the wiki logo, missing scans, and new discoveries.
+* **[Community Pages](../strani.html)** — All game and DVD entries created directly on the wiki.
+* **[Community Discussions](https://github.com)** — Discuss missing scans, metadata, and new discoveries.
 
