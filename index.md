@@ -4,6 +4,8 @@ layout: home
 nav_order: 1
 ---
 
+![SloGaming Wiki Logo](/slogaming/assets/images/logo.png)
+
 # Dobrodošli na SloGaming Wiki!
 
 > **[English version / Angleška različica](en/)**
@@ -18,15 +20,15 @@ Skozi leta je v Sloveniji izšlo veliko prevedenih in lokaliziranih računalniš
 
 * **Dokumentiranje in ohranjanje zgodovine:** Zbiranje popolnih podatkov o slovenskih lokalizacijah PC iger, sinhroniziranih DVD-jih, distributerjih, prevajalcih in letnicah izida.
 * **Dostopnost in preverljivost:** Zagotavljanje zanesljivih virov za zbiratelje, raziskovalce in vse, ki iščejo svoje najljubše naslove iz otroštva.
-* **Sodelovanje skupnosti:** Pomagate lahko tudi vi! Prijava in registracija (preko brezplačnega GitHub računa) sta **popolnoma brezplačni** – na dnu vsake strani kliknite ***»Prijava / Uredi to stran na GitHubu«*** in pošljite svoje dopolnitve.
+* **Sodelovanje skupnosti:** Pomagate lahko tudi vi! **[Registracija](register.html)** in prijava na wikiju sta **popolnoma brezplačni** – po prijavi preprosto kliknite ***»➕ Ustvari novo stran«*** na vrhu in dodajte svoje prispevke.
 * **Skrbnik (Admin) projekta:** **dready2004** (`Aljaž2004`)
 
 ---
 
 ## Trenutno stanje in načrti za prihodnost
 
-* **Naslovnice in slike (Cover Art & Scans):** Trenutno na straneh še ni naslovnic škatel, skenov diskov ali posnetkov zaslona – ti bodo dodani postopoma, ko jih skeniramo (v ločljivosti 600 DPI) ali ko jih prispevajo drugi zbiratelji.
-* **Stvari v izdelavi in razprave:** Projekt je v aktivnem razvoju. Med drugim je še treba oblikovati **uradni logotip wikija**, dopolniti bazo podatkov in uskladiti tehnične podrobnosti – vse to lahko skupaj prediskutiramo v **[razpravah skupnosti (Discussions / Issues)](https://github.com)**!
+* **Naslovnice in slike (Cover Art & Scans):** Uradni logotip wikija je že dodan, medtem ko naslovnic škatel, skenov diskov in posnetkov zaslona na straneh iger še ni – ti bodo dodani postopoma, ko jih skeniramo (v ločljivosti 600 DPI) ali ko jih prispevajo drugi zbiratelji.
+* **Stvari v izdelavi in razprave:** Projekt je v aktivnem razvoju. Dopolnjevanje baze podatkov in usklajevanje tehničnih podrobnosti poteka sproti v **[razpravah skupnosti (Discussions / Issues)](https://github.com)**!
 
 ---
 
@@ -47,6 +49,8 @@ Da bo wiki ostal pregleden, zanesljiv in prijazen do vseh, prosimo, da upošteva
 * **[Vodnik za zbiratelje in ohranjevalce](vodnik.html)** — Kako iskati fizične izvode brez pasti Bolhe, kako prepoznati prave slovenske lokalizacije in kako narediti 1:1 kopije ter 600 DPI skene.
 * **[Katalog PC iger](pc-igre.html)** — Pregled potrjenih, ohranjenih in iskanih slovenskih PC izdaj.
 * **[Katalog sinhroniziranih DVD-jev](dvd-ji.html)** — Preverjeni slovenski naslovi in distributerji.
-* **[Razprave skupnosti (Discussions / Issues)](https://github.com)** — Predlogi za logotip, nove strani in razprave o manjkajočih podatkih.
+* **[Strani skupnosti](strani.html)** — Seznam vseh iger in DVD-jev, ki so jih dodali uporabniki neposredno na wikiju.
+* **[Razprave skupnosti (Discussions / Issues)](https://github.com)** — Predlogi za nove strani in razprave o manjkajočih podatkih.
+
 
 
