@@ -1,5 +1,5 @@
 ---
-title: Strani skupnosti / Wiki Pages
+title: Strani skupnosti
 layout: default
 nav_order: 4
 ---
@@ -7,10 +7,10 @@ nav_order: 4
 {% include firebase.html %}
 
 <div id="singlePageView" style="display:none;">
-  <div style="margin-bottom:14px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-    <button id="btnLangSl" style="padding:5px 12px; cursor:pointer; font-weight:bold;">🇸🇮 Slovenščina</button>
-    <button id="btnLangEn" style="padding:5px 12px; cursor:pointer; font-weight:bold;">🇬🇧 English</button>
-    <button id="btnDeletePage" style="display:none; margin-left:auto; padding:5px 12px; background:#d32f2f; color:#fff; border:none; border-radius:4px; cursor:pointer; font-weight:bold;">🗑️ Izbriši stran / Delete Page</button>
+  <div style="margin-bottom:14px; display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+    <a id="linkEnVersion" href="/slogaming/en/pages.html" style="font-weight:bold;">🇬🇧 English version / Angleška različica</a>
+    <a id="linkEditSl" href="/slogaming/editor.html" style="padding:4px 10px; background:#2ea44f; color:#fff; border-radius:4px; text-decoration:none; font-size:0.85em; font-weight:bold;">✏️ Uredi stran</a>
+    <button id="btnDeletePage" style="display:none; margin-left:auto; padding:5px 12px; background:#d32f2f; color:#fff; border:none; border-radius:4px; cursor:pointer; font-weight:bold;">🗑️ Izbriši stran</button>
   </div>
 
   <table id="dynInfobox" style="float:right; width:300px; max-width:100%; margin:0 0 16px 18px; border:1px solid #444; border-collapse:collapse; font-size:0.9em; background:#1e1e24;">
@@ -20,43 +20,19 @@ nav_order: 4
   <h1 id="dynTitle"></h1>
   <div id="dynBody" style="white-space:pre-wrap; line-height:1.6;"></div>
   <p style="clear:both; margin-top:24px; font-size:0.85em; color:#aaa;" id="dynMeta"></p>
-  <p><a href="/slogaming/strani.html">← Nazaj na vse strani / Back to All Pages</a></p>
+  <p><a href="/slogaming/strani.html">← Nazaj na vse slovenske strani</a></p>
 </div>
 
 <div id="allPagesView">
-  <h1>📚 Strani skupnosti / Wiki Pages</h1>
-  <p>Vse igre in DVD-ji na wikiju (na voljo v slovenščini in angleščini / available in Slovenian & English):</p>
-  <ul id="pagesList"><li>Nalaganje... / Loading...</li></ul>
+  <h1>📚 Strani skupnosti (Slovenščina)</h1>
+  <p><a href="/slogaming/en/pages.html">🇬🇧 English Wiki Pages / Angleške strani skupnosti</a></p>
+  <p>Vse igre in DVD-ji v slovenščini, ki so jih dodali uporabniki neposredno na wikiju:</p>
+  <ul id="pagesList"><li>Nalaganje...</li></ul>
 </div>
 
 <script type="module">
   const params = new URLSearchParams(window.location.search);
   const slug = params.get("slug");
-  let currentLang = params.get("lang") || "sl";
-  let pageData = null;
-
-  function renderArticle(lang) {
-    if (!pageData) return;
-    currentLang = lang;
-    const isEn = lang === "en";
-    const title = isEn ? (pageData.title_en || pageData.title_sl || pageData.title) : (pageData.title_sl || pageData.title);
-    const body = isEn ? (pageData.content_en || pageData.content_sl || pageData.content) : (pageData.content_sl || pageData.content);
-    const status = isEn ? (pageData.status_en || pageData.status_sl || pageData.status) : (pageData.status_sl || pageData.status);
-
-    document.getElementById("dynTitle").textContent = title;
-    document.getElementById("ibHead").textContent = title;
-    document.getElementById("dynBody").textContent = body;
-    document.getElementById("dynMeta").textContent = (isEn ? "Last edited by: " : "Zadnja sprememba: ") + (pageData.updatedBy || "");
-
-    const labels = isEn
-      ? [["Original Title", pageData.original_title], ["Developer", pageData.developer], ["Localizer", pageData.localizer], ["Year", pageData.year], ["Platform", pageData.platform], ["Languages", pageData.languages], ["Status", status]]
-      : [["Izvirni naslov", pageData.original_title], ["Razvijalec", pageData.developer], ["Lokalizator", pageData.localizer], ["Leto", pageData.year], ["Platforma", pageData.platform], ["Jeziki", pageData.languages], ["Status", status]];
-
-    document.getElementById("ibBody").innerHTML = labels.filter(r => r[1]).map(r => `<tr><th style="padding:6px 9px; text-align:left; border-bottom:1px solid #333;">${r[0]}</th><td style="padding:6px 9px; border-bottom:1px solid #333;">${r[1]}</td></tr>`).join("");
-  }
-
-  document.getElementById("btnLangSl").addEventListener("click", () => renderArticle("sl"));
-  document.getElementById("btnLangEn").addEventListener("click", () => renderArticle("en"));
 
   const waitPages = setInterval(() => {
     if (!window.fbFns || !window.fbDb || !window.fbAuth) return;
@@ -67,10 +43,27 @@ nav_order: 4
       if (slug) {
         const snap = await getDoc(doc(window.fbDb, "pages", slug));
         if (snap.exists()) {
-          pageData = snap.data();
+          const d = snap.data();
+          const title = d.title_sl || d.title;
           document.getElementById("allPagesView").style.display = "none";
           document.getElementById("singlePageView").style.display = "block";
-          renderArticle(currentLang);
+          document.getElementById("linkEnVersion").href = "/slogaming/en/pages.html?slug=" + encodeURIComponent(slug);
+          document.getElementById("linkEditSl").href = "/slogaming/editor.html?slug=" + encodeURIComponent(slug) + "&lang=sl";
+          document.getElementById("dynTitle").textContent = title;
+          document.getElementById("ibHead").textContent = title;
+          document.getElementById("dynBody").textContent = d.content_sl || d.content;
+          document.getElementById("dynMeta").textContent = "Zadnja sprememba: " + (d.updatedBy || "Uporabnik");
+
+          const rows = [
+            ["Izvirni naslov", d.original_title],
+            ["Razvijalec", d.developer],
+            ["Lokalizator", d.localizer],
+            ["Leto", d.year],
+            ["Platforma", d.platform],
+            ["Jeziki", d.languages],
+            ["Status", d.status_sl || d.status]
+          ].filter(r => r[1]);
+          document.getElementById("ibBody").innerHTML = rows.map(r => `<tr><th style="padding:6px 9px; text-align:left; border-bottom:1px solid #333;">${r[0]}</th><td style="padding:6px 9px; border-bottom:1px solid #333;">${r[1]}</td></tr>`).join("");
 
           onAuthStateChanged(window.fbAuth, async (user) => {
             if (!user) return;
@@ -79,7 +72,7 @@ nav_order: 4
               const delBtn = document.getElementById("btnDeletePage");
               delBtn.style.display = "inline-block";
               delBtn.addEventListener("click", async () => {
-                if (!confirm("Res želite izbrisati to stran? / Delete this page?")) return;
+                if (!confirm("Res želite izbrisati to stran?")) return;
                 const { deleteDoc } = await import("https://gstatic.com" + "/firebasejs/10.14.1/firebase-firestore.js");
                 await deleteDoc(doc(window.fbDb, "pages", slug));
                 window.location.href = "/slogaming/strani.html";
@@ -97,7 +90,7 @@ nav_order: 4
           snap.forEach(docSnap => {
             const d = docSnap.data();
             const li = document.createElement("li");
-            li.innerHTML = `<a href="/slogaming/strani.html?slug=${encodeURIComponent(d.slug)}&lang=sl"><b>${d.title_sl || d.title}</b></a> / <a href="/slogaming/strani.html?slug=${encodeURIComponent(d.slug)}&lang=en">${d.title_en || d.title}</a> ${d.year ? "(" + d.year + ")" : ""}`;
+            li.innerHTML = `<a href="/slogaming/strani.html?slug=${encodeURIComponent(d.slug)}"><b>${d.title_sl || d.title}</b></a> ${d.year ? "(" + d.year + ")" : ""} ${(d.status_sl || d.status) ? "— <i>" + (d.status_sl || d.status) + "</i>" : ""}`;
             ul.appendChild(li);
           });
         }
@@ -105,3 +98,4 @@ nav_order: 4
     })();
   }, 100);
 </script>
+
