@@ -9,7 +9,7 @@ nav_order: 4
 <div id="singlePageView" style="display:none;">
   <div style="margin-bottom:14px; display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
     <a id="linkSlVersion" href="/slogaming/strani.html" style="font-weight:bold;">🇸🇮 Slovenska različica / Slovenian version</a>
-    <a id="linkEditEn" href="/slogaming/editor.html" style="padding:4px 10px; background:#2ea44f; color:#fff; border-radius:4px; text-decoration:none; font-size:0.85em; font-weight:bold;">✏️ Edit Page</a>
+    <a id="linkEditEn" href="/slogaming/editor.html" style="padding:4px 10px; background:#2ea44f; color:#fff; border-radius:4px; text-decoration:none; font-size:0.85em; font-weight:bold;">✏️ Edit / Move Page</a>
     <button id="btnDeletePage" style="display:none; margin-left:auto; padding:5px 12px; background:#d32f2f; color:#fff; border:none; border-radius:4px; cursor:pointer; font-weight:bold;">🗑️ Delete Page</button>
   </div>
 
@@ -19,14 +19,15 @@ nav_order: 4
   </table>
   <h1 id="dynTitle"></h1>
   <div id="dynBody" style="white-space:pre-wrap; line-height:1.6;"></div>
-  <p style="clear:both; margin-top:24px; font-size:0.85em; color:#aaa;" id="dynMeta"></p>
+  <div id="dynCats" style="clear:both; margin-top:20px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;"></div>
+  <p style="margin-top:14px; font-size:0.85em; color:#aaa;" id="dynMeta"></p>
   <p><a href="/slogaming/en/pages.html">← Back to All English Pages</a></p>
 </div>
 
 <div id="allPagesView">
   <h1>📚 Community Pages (English)</h1>
-  <p><a href="/slogaming/strani.html">🇸🇮 Slovenska različica / Slovenian Community Pages</a></p>
-  <p>All games and dubbed DVDs documented in English directly on the wiki:</p>
+  <p><a href="/slogaming/strani.html">🇸🇮 Slovenska različica</a> | <a href="/slogaming/en/categories.html">🏷️ Categories</a> | <a href="/slogaming/en/sandbox.html">🧪 Sandbox</a></p>
+  <p>All finished games and dubbed DVDs documented in English directly on the wiki:</p>
   <ul id="pagesList"><li>Loading...</li></ul>
 </div>
 
@@ -44,6 +45,10 @@ nav_order: 4
         const snap = await getDoc(doc(window.fbDb, "pages", slug));
         if (snap.exists()) {
           const d = snap.data();
+          if (d.redirectTo) {
+            window.location.replace("/slogaming/en/pages.html?slug=" + encodeURIComponent(d.redirectTo));
+            return;
+          }
           const title = d.title_en || d.title_sl || d.title;
           document.getElementById("allPagesView").style.display = "none";
           document.getElementById("singlePageView").style.display = "block";
@@ -54,6 +59,7 @@ nav_order: 4
           document.getElementById("dynBody").textContent = d.content_en || d.content_sl || d.content;
           document.getElementById("dynMeta").textContent = "Last edited by: " + (d.updatedBy || "User");
 
+          const imgRow = `<tr><td colspan="2" style="padding:9px; text-align:center; border-bottom:1px solid #333; color:#aaa;">${d.image ? `<img src="${d.image}" style="max-width:100%; border-radius:4px;">` : "<em>[Cover Art Pending 600 DPI Scan]</em>"}</td></tr>`;
           const rows = [
             ["Original Title", d.original_title],
             ["Developer", d.developer],
@@ -63,7 +69,17 @@ nav_order: 4
             ["Languages", d.languages],
             ["Status", d.status_en || d.status_sl || d.status]
           ].filter(r => r[1]);
-          document.getElementById("ibBody").innerHTML = rows.map(r => `<tr><th style="padding:6px 9px; text-align:left; border-bottom:1px solid #333;">${r[0]}</th><td style="padding:6px 9px; border-bottom:1px solid #333;">${r[1]}</td></tr>`).join("");
+          document.getElementById("ibBody").innerHTML = imgRow + rows.map(r => `<tr><th style="padding:6px 9px; text-align:left; border-bottom:1px solid #333;">${r[0]}</th><td style="padding:6px 9px; border-bottom:1px solid #333;">${r[1]}</td></tr>`).join("");
+
+          if (!d.isSandbox && d.categories && d.categories.length) {
+            const catBox = document.getElementById("dynCats");
+            catBox.innerHTML = "<b>🏷️ Categories:</b>";
+            for (const cSlug of d.categories) {
+              const cSnap = await getDoc(doc(window.fbDb, "categories", cSlug));
+              const cName = cSnap.exists() ? (cSnap.data().title_en || cSnap.data().title_sl) : cSlug;
+              catBox.innerHTML += `<a href="/slogaming/en/categories.html?cat=${encodeURIComponent(cSlug)}" style="background:#252834; padding:3px 9px; border-radius:4px; text-decoration:none; font-size:0.85em;">${cName}</a>`;
+            }
+          }
 
           onAuthStateChanged(window.fbAuth, async (user) => {
             if (!user) return;
@@ -83,17 +99,18 @@ nav_order: 4
       } else {
         const snap = await getDocs(collection(window.fbDb, "pages"));
         const ul = document.getElementById("pagesList");
-        if (snap.empty) {
-          ul.innerHTML = '<li>No pages added yet. Click <b>➕ Create New Page</b> at the top!</li>';
-        } else {
-          ul.innerHTML = "";
-          snap.forEach(docSnap => {
-            const d = docSnap.data();
+        ul.innerHTML = "";
+        let count = 0;
+        snap.forEach(docSnap => {
+          const d = docSnap.data();
+          if (!d.isSandbox && !d.redirectTo) {
+            count++;
             const li = document.createElement("li");
             li.innerHTML = `<a href="/slogaming/en/pages.html?slug=${encodeURIComponent(d.slug)}"><b>${d.title_en || d.title}</b></a> ${d.year ? "(" + d.year + ")" : ""} ${(d.status_en || d.status) ? "— <i>" + (d.status_en || d.status) + "</i>" : ""}`;
             ul.appendChild(li);
-          });
-        }
+          }
+        });
+        if (count === 0) ul.innerHTML = '<li>No finished pages yet. Click <b>➕ Create New Page</b> at the top!</li>';
       }
     })();
   }, 100);
