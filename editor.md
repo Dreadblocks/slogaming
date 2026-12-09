@@ -9,6 +9,15 @@ nav_exclude: true
 <h1 id="editorHeading">➕ Ustvari novo stran / Create New Page</h1>
 
 <form id="wikiEditorForm" style="display:flex; flex-direction:column; gap:14px; max-width:800px;">
+  <div style="padding:10px; border:1px solid #444; border-radius:6px; background:#1b1d24; display:flex; gap:16px; flex-wrap:wrap;">
+    <label style="cursor:pointer; font-weight:bold;">
+      <input type="radio" name="pageMode" value="published" checked> 📄 Končana stran / Finished Page (s kategorijami / with categories)
+    </label>
+    <label style="cursor:pointer; font-weight:bold;">
+      <input type="radio" name="pageMode" value="sandbox"> 🧪 Peskovnik / Sandbox Draft (brez kategorij / no categories)
+    </label>
+  </div>
+
   <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
     <label>🇸🇮 Slovenski naslov / Slovenian Title *
       <input type="text" id="pgTitleSl" required placeholder="Npr. Vike Viking 2: Zviti načrt" style="width:100%; padding:8px;">
@@ -22,6 +31,16 @@ nav_exclude: true
     <label style="font-weight:bold; cursor:pointer;">
       <input type="checkbox" id="movePageCheck"> 🔀 Premakni / preimenuj stran pod nov naslov (Move page to new URL slug & leave redirect)
     </label>
+  </div>
+
+  <div id="categoryBox" style="padding:12px; border:1px solid #444; border-radius:6px; background:#181a20;">
+    <div style="font-weight:bold; margin-bottom:8px;">🏷️ Kategorije / Categories (samo za končane strani / finished pages only):</div>
+    <div id="existingCatsList" style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px;">Nalaganje kategorij...</div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <input type="text" id="newCatSl" placeholder="Nova kategorija (SLO) npr. PC igre" style="padding:6px; flex:1; min-width:160px;">
+      <input type="text" id="newCatEn" placeholder="New Category (ENG) e.g. PC Games" style="padding:6px; flex:1; min-width:160px;">
+      <button type="button" id="addNewCatBtn" style="padding:6px 12px; background:#1f6feb; color:#fff; border:none; border-radius:4px; cursor:pointer; font-weight:bold;">➕ Dodaj kategorijo / Add Category</button>
+    </div>
   </div>
 
   <details open style="border:1px solid #444; padding:10px; border-radius:6px;">
@@ -55,15 +74,27 @@ nav_exclude: true
   const params = new URLSearchParams(window.location.search);
   const editSlug = params.get("slug");
   const returnLang = params.get("lang") || "sl";
+  const initialMode = params.get("mode") || "published";
 
   function slugify(str) {
     return str.toLowerCase().replace(/[^a-z0-9čšž]+/g, "-").replace(/^-|-$/g, "");
   }
 
+  function updateModeVisibility() {
+    const mode = document.querySelector('input[name="pageMode"]:checked').value;
+    document.getElementById("categoryBox").style.display = mode === "sandbox" ? "none" : "block";
+  }
+  document.querySelectorAll('input[name="pageMode"]').forEach(r => r.addEventListener("change", updateModeVisibility));
+
+  if (initialMode === "sandbox") {
+    document.querySelector('input[name="pageMode"][value="sandbox"]').checked = true;
+    updateModeVisibility();
+  }
+
   const waitEd = setInterval(() => {
     if (!window.fbFns || !window.fbAuth || !window.fbDb) return;
     clearInterval(waitEd);
-    const { onAuthStateChanged, doc, getDoc, setDoc } = window.fbFns;
+    const { onAuthStateChanged, doc, getDoc, setDoc, collection, getDocs } = window.fbFns;
 
     onAuthStateChanged(window.fbAuth, async (user) => {
       if (!user) { window.location.href = "/slogaming/login.html"; return; }
@@ -71,6 +102,43 @@ nav_exclude: true
       const uData = userSnap.exists() ? userSnap.data() : {};
       if (uData.blocked) { alert("Vaš račun je blokiran / Your account is blocked."); return; }
       const editorUsername = uData.username || "Uporabnik";
+
+      let selectedCats = [];
+      async function loadCategoriesCheckboxes() {
+        const catSnap = await getDocs(collection(window.fbDb, "categories"));
+        const box = document.getElementById("existingCatsList");
+        if (catSnap.empty) {
+          box.innerHTML = '<span style="color:#aaa; font-size:0.85em;">Še ni kategorij — ustvarite prvo spodaj! / No categories yet — add one below!</span>';
+          return;
+        }
+        box.innerHTML = "";
+        catSnap.forEach(cDoc => {
+          const c = cDoc.data();
+          const lbl = document.createElement("label");
+          lbl.style.cssText = "background:#252834; padding:4px 9px; border-radius:4px; cursor:pointer; font-size:0.9em;";
+          lbl.innerHTML = `<input type="checkbox" class="catCheck" value="${c.slug}" ${selectedCats.includes(c.slug) ? "checked" : ""}> ${c.title_sl} / ${c.title_en}`;
+          box.appendChild(lbl);
+        });
+      }
+
+      document.getElementById("addNewCatBtn").addEventListener("click", async () => {
+        const cSl = document.getElementById("newCatSl").value.trim();
+        const cEn = document.getElementById("newCatEn").value.trim() || cSl;
+        if (!cSl) return;
+        const cSlug = slugify(cSl);
+        await setDoc(doc(window.fbDb, "categories", cSlug), {
+          slug: cSlug,
+          title_sl: cSl,
+          title_en: cEn,
+          description_sl: "",
+          description_en: "",
+          updatedBy: editorUsername
+        });
+        if (!selectedCats.includes(cSlug)) selectedCats.push(cSlug);
+        document.getElementById("newCatSl").value = "";
+        document.getElementById("newCatEn").value = "";
+        await loadCategoriesCheckboxes();
+      });
 
       if (editSlug) {
         document.getElementById("editorHeading").textContent = "✏️ Uredi ali premakni stran / Edit or Move Page";
@@ -90,51 +158,63 @@ nav_exclude: true
           document.getElementById("ibLang").value = d.languages || "";
           document.getElementById("ibStatusSl").value = d.status_sl || d.status || "";
           document.getElementById("ibStatusEn").value = d.status_en || d.status || "";
+          selectedCats = d.categories || [];
+          if (d.isSandbox) {
+            document.querySelector('input[name="pageMode"][value="sandbox"]').checked = true;
+            updateModeVisibility();
+          }
         }
       }
+      await loadCategoriesCheckboxes();
 
       document.getElementById("wikiEditorForm").addEventListener("submit", async (e) => {
         e.preventDefault();
+        const isSandbox = document.querySelector('input[name="pageMode"]:checked').value === "sandbox";
         const titleSl = document.getElementById("pgTitleSl").value.trim();
         const titleEn = document.getElementById("pgTitleEn").value.trim();
         const shouldMove = editSlug && document.getElementById("movePageCheck").checked;
         const targetSlug = (!editSlug || shouldMove) ? slugify(titleSl) : editSlug;
 
+        const finalCats = isSandbox
+          ? []
+          : Array.from(document.querySelectorAll(".catCheck:checked")).map(cb => cb.value);
+
         await setDoc(doc(window.fbDb, "pages", targetSlug), {
           slug: targetSlug,
+          isSandbox,
+          categories: finalCats,
           title: titleSl,
           title_sl: titleSl,
           title_en: titleEn,
-          content_sl: document.getElementById("pgContentSl").value,
-          content_en: document.getElementById("pgContentEn").value,
-          original_title: document.getElementById("ibOrig").value.trim(),
-          developer: document.getElementById("ibDev").value.trim(),
-          localizer: document.getElementById("ibLoc").value.trim(),
-          year: document.getElementById("ibYear").value.trim(),
-          platform: document.getElementById("ibPlat").value.trim(),
-          languages: document.getElementById("ibLang").value.trim(),
-          status_sl: document.getElementById("ibStatusSl").value.trim(),
-          status_en: document.getElementById("ibStatusEn").value.trim(),
-          redirectTo: null,
-          updatedBy: editorUsername,
-          updatedAt: new Date().toISOString()
-        });
-
-        // If moved to a new slug, leave an automatic redirect at the old slug
-        if (shouldMove && targetSlug !== editSlug) {
-          await setDoc(doc(window.fbDb, "pages", editSlug), {
-            slug: editSlug,
-            title_sl: titleSl,
-            title_en: titleEn,
-            redirectTo: targetSlug,
-            updatedBy: editorUsername,
-            updatedAt: new Date().toISOString()
-          });
-        }
-
-        const targetPage = returnLang === "en" ? "/slogaming/en/pages.html" : "/slogaming/strani.html";
-        window.location.href = targetPage + "?slug=" + encodeURIComponent(targetSlug);
-      });
-    });
-  }, 100);
-</script>
+content_sl: document.getElementById("pgContentSl").value,
+content_en: document.getElementById("pgContentEn").value,
+original_title: document.getElementById("ibOrig").value.trim(),
+developer: document.getElementById("ibDev").value.trim(),
+localizer: document.getElementById("ibLoc").value.trim(),
+year: document.getElementById("ibYear").value.trim(),
+platform: document.getElementById("ibPlat").value.trim(),
+languages: document.getElementById("ibLang").value.trim(),
+status_sl: document.getElementById("ibStatusSl").value.trim(),
+status_en: document.getElementById("ibStatusEn").value.trim(),
+redirectTo: null,
+updatedBy: editorUsername,
+updatedAt: new Date().toISOString()
+});
+if (shouldMove && targetSlug !== editSlug) {
+await setDoc(doc(window.fbDb, "pages", editSlug), {
+slug: editSlug,
+title_sl: titleSl,
+title_en: titleEn,
+redirectTo: targetSlug,
+updatedBy: editorUsername,
+updatedAt: new Date().toISOString()
+});
+}
+if (isSandbox) {
+window.location.href = (returnLang === "en" ? "/slogaming/en/sandbox.html" : "/slogaming/peskovnik.html") + "?slug=" + encodeURIComponent(targetSlug);
+} else {
+window.location.href = (returnLang === "en" ? "/slogaming/en/pages.html" : "/slogaming/strani.html") + "?slug=" + encodeURIComponent(targetSlug);
+}
+});
+});
+}, 100);
