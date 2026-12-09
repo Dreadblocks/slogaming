@@ -43,6 +43,24 @@ nav_exclude: true
     </div>
   </div>
 
+  <div style="padding:12px; border:1px solid #444; border-radius:6px; background:#181a20;">
+    <div style="font-weight:bold; margin-bottom:8px;">🖼️ Naslovnica za Infobox & Galerija slik / Infobox Cover Art & Page Images:</div>
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <label>1. Glavna naslovnica za Infobox / Main Infobox Cover (PNG / JPEG):
+        <input type="file" id="coverFileInput" accept="image/png, image/jpeg, image/webp" style="width:100%; padding:6px;">
+      </label>
+      <input type="text" id="coverUrlInput" placeholder="Ali prilepite URL slike / Or paste image URL (npr. /slogaming/assets/images/covers/igra.jpg)" style="width:100%; padding:7px;">
+      <div id="coverPreviewWrap" style="display:none; align-items:center; gap:10px;">
+        <img id="coverPreviewImg" style="max-height:110px; border-radius:4px; border:1px solid #555;">
+        <button type="button" id="removeCoverBtn" style="padding:4px 9px; background:#d32f2f; color:#fff; border:none; border-radius:4px; cursor:pointer;">🗑️ Odstrani naslovnico</button>
+      </div>
+      <label style="margin-top:6px;">2. Dodatne slike za galerijo strani (skeni diska, zadnja stran, posnetki zaslona — max 4):
+        <input type="file" id="galleryFilesInput" accept="image/png, image/jpeg, image/webp" multiple style="width:100%; padding:6px;">
+      </label>
+      <div id="galleryPreviewWrap" style="display:flex; gap:10px; flex-wrap:wrap;"></div>
+    </div>
+  </div>
+
   <details open style="border:1px solid #444; padding:10px; border-radius:6px;">
     <summary style="cursor:pointer; font-weight:bold;">📋 Podatki za Infobox / Infobox Metadata</summary>
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px;">
@@ -67,7 +85,7 @@ nav_exclude: true
 
   <div style="padding:12px; border:1px solid #444; border-radius:6px; background:#1b1d24;">
     <label style="font-weight:bold; display:block; margin-bottom:6px;">📝 Povzetek urejanja / Edit Summary (kaj ste spremenili in zakaj / what did you do and why) *</label>
-    <input type="text" id="editSummaryInput" required placeholder="Npr. Ustvarjena nova stran z opisom igranja in razlikami / Created new page with gameplay & regional differences" style="width:100%; padding:8px;">
+    <input type="text" id="editSummaryInput" required placeholder="Npr. Dodana naslovnica in slike diska / Added cover art and disc scans" style="width:100%; padding:8px;">
   </div>
 
   <button type="submit" style="padding:11px; background:#2ea44f; color:#fff; border:none; border-radius:6px; font-weight:bold; cursor:pointer;">
@@ -80,104 +98,170 @@ nav_exclude: true
   const editSlug = params.get("slug");
   const returnLang = params.get("lang") || "sl";
   const initialMode = params.get("mode") || "published";
-
+  let currentCoverData = "";
+  let currentGallery = [];
   function slugify(str) {
     return str.toLowerCase().replace(/[^a-z0-9čšž]+/g, "-").replace(/^-|-$/g, "");
   }
-
+  function resizeWikiImage(file, maxDim = 650, quality = 0.78) {
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        let w = img.width, h = img.height;
+        if (w > maxDim || h > maxDim) {
+          if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+          else { w = Math.round(w * maxDim / h); h = maxDim; }
+        }
+        const c = document.createElement("canvas");
+        c.width = w; c.height = h;
+        c.getContext("2d").drawImage(img, 0, 0, w, h);
+        URL.revokeObjectURL(url);
+        resolve(c.toDataURL("image/jpeg", quality));
+      };
+      img.onerror = reject;
+      img.src = url;
+    });
+  }
+  function renderGalleryEditor() {
+    const wrap = document.getElementById("galleryPreviewWrap");
+    wrap.innerHTML = currentGallery.map((src, idx) => `
+      <div style="position:relative; border:1px solid #555; border-radius:4px; padding:4px; background:#14161c;">
+        <img src="${src}" style="height:85px; display:block; border-radius:3px;">
+        <button type="button" data-rmgal="${idx}" style="margin-top:4px; width:100%; background:#d32f2f; color:#fff; border:none; border-radius:3px; font-size:0.75em; cursor:pointer;">🗑️ Odstrani</button>
+      </div>
+    `).join("");
+    wrap.querySelectorAll("[data-rmgal]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentGallery.splice(Number(btn.dataset.rmgal), 1);
+        renderGalleryEditor();
+      });
+    });
+  }
+  document.getElementById("coverFileInput").addEventListener("change", async (e) => {
+    const f = e.target.files[0];
+    if (!f) return;
+    currentCoverData = await resizeWikiImage(f, 650, 0.8);
+    document.getElementById("coverUrlInput").value = "";
+    document.getElementById("coverPreviewImg").src = currentCoverData;
+    document.getElementById("coverPreviewWrap").style.display = "flex";
+  });
+  document.getElementById("coverUrlInput").addEventListener("input", (e) => {
+    const val = e.target.value.trim();
+    if (val) {
+      currentCoverData = val;
+      document.getElementById("coverPreviewImg").src = val;
+      document.getElementById("coverPreviewWrap").style.display = "flex";
+    }
+  });
+  document.getElementById("removeCoverBtn").addEventListener("click", () => {
+    currentCoverData = "";
+    document.getElementById("coverFileInput").value = "";
+    document.getElementById("coverUrlInput").value = "";
+    document.getElementById("coverPreviewWrap").style.display = "none";
+  });
+  document.getElementById("galleryFilesInput").addEventListener("change", async (e) => {
+    const files = Array.from(e.target.files).slice(0, 4 - currentGallery.length);
+    for (const f of files) {
+      const dataUrl = await resizeWikiImage(f, 600, 0.72);
+      currentGallery.push(dataUrl);
+    }
+    renderGalleryEditor();
+  });
   function updateModeVisibility() {
     const mode = document.querySelector('input[name="pageMode"]:checked').value;
     document.getElementById("categoryBox").style.display = mode === "sandbox" ? "none" : "block";
   }
   document.querySelectorAll('input[name="pageMode"]').forEach(r => r.addEventListener("change", updateModeVisibility));
-
-  if (initialMode === "sandbox") {
-    document.querySelector('input[name="pageMode"][value="sandbox"]').checked = true;
-    updateModeVisibility();
-  }
-
-  const waitEd = setInterval(() => {
-    if (!window.fbFns || !window.fbAuth || !window.fbDb) return;
-    clearInterval(waitEd);
-    const { onAuthStateChanged, doc, getDoc, setDoc, collection, getDocs } = window.fbFns;
-
-    onAuthStateChanged(window.fbAuth, async (user) => {
-      if (!user) { window.location.href = "/slogaming/login.html"; return; }
-      const userSnap = await getDoc(doc(window.fbDb, "users", user.uid));
-      const uData = userSnap.exists() ? userSnap.data() : {};
-      if (uData.blocked) { alert("Vaš račun je blokiran / Your account is blocked."); return; }
-      const editorUsername = uData.username || "Uporabnik";
-
-      let selectedCats = [];
-      let wasSandbox = false;
-      async function loadCategoriesCheckboxes() {
-        const catSnap = await getDocs(collection(window.fbDb, "categories"));
-        const box = document.getElementById("existingCatsList");
-        if (catSnap.empty) {
-          box.innerHTML = '<span style="color:#aaa; font-size:0.85em;">Še ni kategorij — ustvarite prvo spodaj! / No categories yet — add one below!</span>';
-          return;
-        }
-        box.innerHTML = "";
-        catSnap.forEach(cDoc => {
-          const c = cDoc.data();
-          const lbl = document.createElement("label");
-          lbl.style.cssText = "background:#252834; padding:4px 9px; border-radius:4px; cursor:pointer; font-size:0.9em;";
-          lbl.innerHTML = `<input type="checkbox" class="catCheck" value="${c.slug}" ${selectedCats.includes(c.slug) ? "checked" : ""}> ${c.title_sl} / ${c.title_en}`;
-          box.appendChild(lbl);
-        });
-      }
-
-      document.getElementById("addNewCatBtn").addEventListener("click", async () => {
-        const cSl = document.getElementById("newCatSl").value.trim();
-        const cEn = document.getElementById("newCatEn").value.trim() || cSl;
-        if (!cSl) return;
-        const cSlug = slugify(cSl);
-        await setDoc(doc(window.fbDb, "categories", cSlug), {
-          slug: cSlug,
-          title_sl: cSl,
-          title_en: cEn,
-          description_sl: "",
-          description_en: "",
-          updatedBy: editorUsername
-        });
-        if (!selectedCats.includes(cSlug)) selectedCats.push(cSlug);
-        document.getElementById("newCatSl").value = "";
-        document.getElementById("newCatEn").value = "";
-        await loadCategoriesCheckboxes();
-      });
-
-      if (editSlug) {
-        document.getElementById("editorHeading").textContent = "✏️ Uredi ali premakni stran / Edit or Move Page";
-        document.getElementById("moveBox").style.display = "block";
-        const snap = await getDoc(doc(window.fbDb, "pages", editSlug));
-        if (snap.exists()) {
-          const d = snap.data();
-          document.getElementById("pgTitleSl").value = d.title_sl || d.title || "";
-          document.getElementById("pgTitleEn").value = d.title_en || d.title || "";
-          document.getElementById("pgContentSl").value = d.content_sl || d.content || "";
-          document.getElementById("pgContentEn").value = d.content_en || d.content || "";
-          document.getElementById("ibOrig").value = d.original_title || "";
-          document.getElementById("ibDev").value = d.developer || "";
-          document.getElementById("ibLoc").value = d.localizer || "";
-          document.getElementById("ibYear").value = d.year || "";
-          document.getElementById("ibPlat").value = d.platform || "";
-          document.getElementById("ibLang").value = d.languages || "";
-          document.getElementById("ibStatusSl").value = d.status_sl || d.status || "";
-          document.getElementById("ibStatusEn").value = d.status_en || d.status || "";
-          selectedCats = d.categories || [];
-          if (d.isSandbox) {
-            wasSandbox = true;
-            document.querySelector('input[name="pageMode"][value="sandbox"]').checked = true;
-            updateModeVisibility();
-          }
-        }
-      }
-      await loadCategoriesCheckboxes();
-
-      document.getElementById("wikiEditorForm").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const isSandbox = document.querySelector('input[name="pageMode"]:checked').value === "sandbox";
-        const titleSl = document.getElementById("pgTitleSl").value.trim();
+  if (initialMode === "sandbox") {document.querySelector('input[name="pageMode"][value="sandbox"]').checked = true;
+updateModeVisibility();
+}
+const waitEd = setInterval(() => {
+if (!window.fbFns || !window.fbAuth || !window.fbDb) return;
+clearInterval(waitEd);
+const { onAuthStateChanged, doc, getDoc, setDoc, collection, getDocs } = window.fbFns;
+onAuthStateChanged(window.fbAuth, async (user) => {
+if (!user) { window.location.href = "/slogaming/login.html"; return; }
+const userSnap = await getDoc(doc(window.fbDb, "users", user.uid));
+const uData = userSnap.exists() ? userSnap.data() : {};
+if (uData.blocked) { alert("Vaš račun je blokiran / Your account is blocked."); return; }
+const editorUsername = uData.username || "Uporabnik";
+let selectedCats = [];
+let wasSandbox = false;
+async function loadCategoriesCheckboxes() {
+const catSnap = await getDocs(collection(window.fbDb, "categories"));
+const box = document.getElementById("existingCatsList");
+if (catSnap.empty) {
+box.innerHTML = 'Še ni kategorij — ustvarite prvo spodaj! / No categories yet — add one below!';
+return;
+}
+box.innerHTML = "";
+catSnap.forEach(cDoc => {
+const c = cDoc.data();
+const lbl = document.createElement("label");
+lbl.style.cssText = "background:#252834; padding:4px 9px; border-radius:4px; cursor:pointer; font-size:0.9em;";
+lbl.innerHTML = <input type="checkbox" class="catCheck" value="${c.slug}" ${selectedCats.includes(c.slug) ? "checked" : ""}> ${c.title_sl} / ${c.title_en};
+box.appendChild(lbl);
+});
+}
+document.getElementById("addNewCatBtn").addEventListener("click", async () => {
+const cSl = document.getElementById("newCatSl").value.trim();
+const cEn = document.getElementById("newCatEn").value.trim() || cSl;
+if (!cSl) return;
+const cSlug = slugify(cSl);
+await setDoc(doc(window.fbDb, "categories", cSlug), {
+slug: cSlug,
+title_sl: cSl,
+title_en: cEn,
+description_sl: "",
+description_en: "",
+updatedBy: editorUsername
+});
+if (!selectedCats.includes(cSlug)) selectedCats.push(cSlug);
+document.getElementById("newCatSl").value = "";
+document.getElementById("newCatEn").value = "";
+await loadCategoriesCheckboxes();
+});
+if (editSlug) {
+document.getElementById("editorHeading").textContent = "✏️ Uredi ali premakni stran / Edit or Move Page";
+document.getElementById("moveBox").style.display = "block";
+const snap = await getDoc(doc(window.fbDb, "pages", editSlug));
+if (snap.exists()) {
+const d = snap.data();
+document.getElementById("pgTitleSl").value = d.title_sl || d.title || "";
+document.getElementById("pgTitleEn").value = d.title_en || d.title || "";
+document.getElementById("pgContentSl").value = d.content_sl || d.content || "";
+document.getElementById("pgContentEn").value = d.content_en || d.content || "";
+document.getElementById("ibOrig").value = d.original_title || "";
+document.getElementById("ibDev").value = d.developer || "";
+document.getElementById("ibLoc").value = d.localizer || "";
+document.getElementById("ibYear").value = d.year || "";
+document.getElementById("ibPlat").value = d.platform || "";
+document.getElementById("ibLang").value = d.languages || "";
+document.getElementById("ibStatusSl").value = d.status_sl || d.status || "";
+document.getElementById("ibStatusEn").value = d.status_en || d.status || "";
+selectedCats = d.categories || [];
+if (d.image) {
+currentCoverData = d.image;
+document.getElementById("coverPreviewImg").src = d.image;
+document.getElementById("coverPreviewWrap").style.display = "flex";
+}
+if (d.gallery && d.gallery.length) {
+currentGallery = d.gallery;
+renderGalleryEditor();
+}
+if (d.isSandbox) {
+wasSandbox = true;
+document.querySelector('input[name="pageMode"][value="sandbox"]').checked = true;
+updateModeVisibility();
+}
+}
+}
+await loadCategoriesCheckboxes();
+document.getElementById("wikiEditorForm").addEventListener("submit", async (e) => {
+e.preventDefault();
+const isSandbox = document.querySelector('input[name="pageMode"]:checked').value === "sandbox";
+const titleSl = document.getElementById("pgTitleSl").value.trim();
 const titleEn = document.getElementById("pgTitleEn").value.trim();
 const summary = document.getElementById("editSummaryInput").value.trim();
 const shouldMove = editSlug && document.getElementById("movePageCheck").checked;
@@ -189,6 +273,8 @@ await setDoc(doc(window.fbDb, "pages", targetSlug), {
 slug: targetSlug,
 isSandbox,
 categories: finalCats,
+image: currentCoverData || "",
+gallery: currentGallery,
 title: titleSl,
 title_sl: titleSl,
 title_en: titleEn,
