@@ -50,7 +50,7 @@ Spodnji seznam združuje preverjene slovenske lokalizacije PC iger iz 90-ih in 2
 | **Rad imam Matematiko** | *I Love Math* | DK Multimedia (UK) | Iskano |
 | **Rad imam Raziskovanje** | *I Love Science* | DK Multimedia (UK) | Iskano |
 | **Medvedek Popi praznuje rojstni dan** | *P.B. Bear's Birthday Party* | DK Multimedia (UK) | Iskano |
-| **Gordi in napadalci s planeta matematike** | *Gordi and the Math Invaders* | Compedia (IL) | Iskano |
+| **Gordi in napadalci s planeta matematike** | *Gordi and the Math Invaders* | Compedia (IL) | Slo / ENG| Iskano |
 
 ---
 
@@ -65,12 +65,12 @@ Spodnji seznam združuje preverjene slovenske lokalizacije PC iger iz 90-ih in 2
 | **Timijeve podvodne dogodivščine** | *Timmy's Sea Adventure* | Compedia (IL) | SLO / ENG| **Imam CD (Iščem škatlo)** |
 | **Timi: Lovec na sanje** | *Timmy: The Dream Hunter* | Compedia (IL) | SLO | Iskano |
 | **Timi v živalskem vrtu** | *Timmy at the Zoo* | Compedia (IL) | SLO | Iskano |
-| **Prigode čebelice Maje: Huda nevihta** | *Die Biene Maja: Das große Gewitter* (*What a Thunderstorm!*) | Tivola / Junior Interactive | SLO | Iskano (brezhiben izvod) |
-| **Prigode čebelice Maje 2: Veliko presenečenje** | *Die Biene Maja: Eine tolle Überraschung* | Tivola / Junior Interactive | SLO | Iskano |
+| **Prigode čebelice Maje: Huda nevihta** | *Die Biene Maja: Das große Gewitter* (*What a Thunderstorm!*) | Tivola / Junior Interactive | SLO / ENG | Iskano (brezhiben izvod) |
+| **Prigode čebelice Maje 2: Veliko presenečenje** | *Die Biene Maja: Eine tolle Überraschung* | Tivola / Junior Interactive | SLO / ENG | Iskano |
 | **Oz: Čarobna pustolovščina** | *Oz: The Magical Adventure* | DK Multimedia / Sausage | SLO | Iskano |
 | **Max v gradu strahov** | *Max und das Schlossgespenst* | Tivola (DE) | SLO / ENG / GER | Iskano |
-| **Sneguljčica in sedem Jankov** | *Schneewittchen und die Sieben Hänsel* | Tivola (DE) | SLO | Iskano |
-| **Balonar Oskar raziskuje kmetijo** | *Oscar der Ballonfahrer entdeckt den Bauernhof* | Tivola (DE) | SLO | Iskano |
+| **Sneguljčica in sedem Jankov** | *Schneewittchen und die Sieben Hänsel* | Tivola (DE) | SLO / ENG | Iskano |
+| **Balonar Oskar raziskuje kmetijo** | *Oscar der Ballonfahrer entdeckt den Bauernhof* | Tivola (DE) | SLO / ENG | Iskano |
 | **Igriva šola matematike** | *Igriva šola matematike* | Maria Mendel / MK Založba | SLO | Iskano |
 
 ---
