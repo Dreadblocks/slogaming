@@ -1,4 +1,3 @@
-```markdown
 ---
 title: Nedavne spremembe
 layout: default
