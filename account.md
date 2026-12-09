@@ -8,7 +8,7 @@ nav_order: 92
 
 <div id="profileBox" style="max-width:600px;">
   <div style="display:flex; align-items:center; gap:16px; margin-bottom:16px;">
-    <img id="pfpPreview" src="data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='96' height='96' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='48' fill='%232b2d3a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23aaa' font-family='sans-serif' font-size='36'%3E%3F%3C/text%3E%3C/svg%3E" alt="Avatar" style="width:96px; height:96px; border-radius:50%; object-fit:cover; border:2px solid #444;">
+    <img id="pfpPreview" alt="Avatar" style="width:96px; height:96px; border-radius:50%; object-fit:cover; border:2px solid #444; background:#2b2d3a;">
     <div>
       <h2 id="dispName" style="margin:0 0 6px 0;">Nalaganje... / Loading...</h2>
       <div id="roleBadge" style="display:flex; gap:6px; flex-wrap:wrap;"></div>
@@ -27,7 +27,6 @@ nav_order: 92
     <p id="saveMsg"></p>
   </form>
 
-  <!-- Staff User Rights & Moderation Panel (Visible only to Admin & Moderator) -->
   <div id="staffPanel" style="display:none; margin-top:28px; padding:16px; border:1px solid #444; border-radius:8px; background:#1b1d24;">
     <h3 style="margin-top:0;">🛡️ Upravljanje uporabniških pravic / User Rights & Moderation</h3>
     <div id="usersList" style="display:flex; flex-direction:column; gap:12px;">Nalaganje uporabnikov...</div>
@@ -89,80 +88,83 @@ nav_order: 92
 
     onAuthStateChanged(window.fbAuth, async (user) => {
       if (!user) { window.location.href = "/slogaming/login.html"; return; }
-      const userRef = doc(window.fbDb, "users", user.uid);
-      const snap = await getDoc(userRef);
-      if (snap.exists()) {
-        const data = snap.data();
-        document.getElementById("dispName").textContent = data.username;
-        document.getElementById("bioInput").value = data.bio || "";
-        if (data.pfp) document.getElementById("pfpPreview").src = data.pfp;
-        renderBadges(document.getElementById("roleBadge"), data.role, data.badges, data.blocked);
+      try {
+        const userRef = doc(window.fbDb, "users", user.uid);
+        const snap = await getDoc(userRef);
+        if (snap.exists()) {
+          const data = snap.data();
+          document.getElementById("dispName").textContent = data.username;
+          document.getElementById("bioInput").value = data.bio || "";
+          if (data.pfp) document.getElementById("pfpPreview").src = data.pfp;
+          renderBadges(document.getElementById("roleBadge"), data.role, data.badges, data.blocked);
 
-        // Load User Rights Manager if Admin or Moderator
-        if (data.role === "admin" || data.role === "moderator") {
-          const isAdmin = data.role === "admin";
-          document.getElementById("staffPanel").style.display = "block";
-          const allUsers = await getDocs(collection(window.fbDb, "users"));
-          const listDiv = document.getElementById("usersList");
-          listDiv.innerHTML = "";
+          if (data.role === "admin" || data.role === "moderator") {
+            const isAdmin = data.role === "admin";
+            document.getElementById("staffPanel").style.display = "block";
+            const allUsers = await getDocs(collection(window.fbDb, "users"));
+            const listDiv = document.getElementById("usersList");
+            listDiv.innerHTML = "";
 
-          allUsers.forEach(uDoc => {
-            const u = uDoc.data();
-            const uid = uDoc.id;
-            const card = document.createElement("div");
-            card.style.cssText = "padding:10px; border:1px solid #333; border-radius:6px; background:#14161c;";
+            allUsers.forEach(uDoc => {
+              const u = uDoc.data();
+              const uid = uDoc.id;
+              const card = document.createElement("div");
+              card.style.cssText = "padding:10px; border:1px solid #333; border-radius:6px; background:#14161c;";
 
-            const roleSelect = isAdmin
-              ? `<label>Vloga / Role: <select data-role="${uid}">
-                   <option value="user" ${u.role==="user"?"selected":""}>User</option>
-                   <option value="moderator" ${u.role==="moderator"?"selected":""}>Moderator</option>
-                   <option value="admin" ${u.role==="admin"?"selected":""}>Admin</option>
-                 </select></label>`
-              : `<span>Vloga / Role: <b>${u.role.toUpperCase()}</b></span>`;
+              const roleSelect = isAdmin
+                ? `<label>Vloga / Role: <select data-role="${uid}">
+                     <option value="user" ${u.role==="user"?"selected":""}>User</option>
+                     <option value="moderator" ${u.role==="moderator"?"selected":""}>Moderator</option>
+                     <option value="admin" ${u.role==="admin"?"selected":""}>Admin</option>
+                   </select></label>`
+                : `<span>Vloga / Role: <b>${(u.role||"user").toUpperCase()}</b></span>`;
 
-            const badgeChecks = ["autoconfirmed", "collector", "preservationist", "historian"].map(b =>
-              `<label style="margin-right:8px;"><input type="checkbox" data-badge="${uid}" value="${b}" ${(u.badges||[]).includes(b)?"checked":""}> ${b}</label>`
-            ).join("");
+              const badgeChecks = ["autoconfirmed", "collector", "preservationist", "historian"].map(b =>
+                `<label style="margin-right:8px;"><input type="checkbox" data-badge="${uid}" value="${b}" ${(u.badges||[]).includes(b)?"checked":""}> ${b}</label>`
+              ).join("");
 
-            const canModerateTarget = isAdmin || u.role === "user";
-            card.innerHTML = `
-              <div style="font-weight:bold; margin-bottom:6px;">${u.username}</div>
-              ${canModerateTarget ? `
-                <div style="display:flex; flex-direction:column; gap:6px; font-size:0.9em;">
-                  ${roleSelect}
-                  <div>Značke / Badges: ${badgeChecks}</div>
-                  <label><input type="checkbox" data-block="${uid}" ${u.blocked?"checked":""}> 🚫 Blokiran / Blocked</label>
-                  <button type="button" data-save="${uid}" style="width:fit-content; padding:4px 10px; background:#2ea44f; color:#fff; border:none; border-radius:4px; cursor:pointer;">Shrani pravice / Save Rights</button>
-                </div>
-              ` : `<div style="font-size:0.85em; color:#aaa;">Osebje (samo Admin lahko ureja) / Staff (Admin-only)</div>`}
-            `;
-            listDiv.appendChild(card);
+              const canModerateTarget = isAdmin || u.role === "user";
+              card.innerHTML = `
+                <div style="font-weight:bold; margin-bottom:6px;">${u.username}</div>
+                ${canModerateTarget ? `
+                  <div style="display:flex; flex-direction:column; gap:6px; font-size:0.9em;">
+                    ${roleSelect}
+                    <div>Značke / Badges: ${badgeChecks}</div>
+                    <label><input type="checkbox" data-block="${uid}" ${u.blocked?"checked":""}> 🚫 Blokiran / Blocked</label>
+                    <button type="button" data-save="${uid}" style="width:fit-content; padding:4px 10px; background:#2ea44f; color:#fff; border:none; border-radius:4px; cursor:pointer;">Shrani pravice / Save Rights</button>
+                  </div>
+                ` : `<div style="font-size:0.85em; color:#aaa;">Osebje (samo Admin lahko ureja)</div>`}
+              `;
+              listDiv.appendChild(card);
 
-            const saveBtn = card.querySelector(`[data-save="${uid}"]`);
-            if (saveBtn) {
-              saveBtn.addEventListener("click", async () => {
-                const newBadges = Array.from(card.querySelectorAll(`input[data-badge="${uid}"]:checked`)).map(c => c.value);
-                const newBlocked = card.querySelector(`input[data-block="${uid}"]`).checked;
-                const payload = { badges: newBadges, blocked: newBlocked };
-                if (isAdmin) {
-                  payload.role = card.querySelector(`select[data-role="${uid}"]`).value;
-                }
-                await updateDoc(doc(window.fbDb, "users", uid), payload);
-                saveBtn.textContent = "✅ Shranjeno / Saved!";
-                setTimeout(() => saveBtn.textContent = "Shrani pravice / Save Rights", 2000);
-              });
-            }
-          });
+              const saveBtn = card.querySelector(`[data-save="${uid}"]`);
+              if (saveBtn) {
+                saveBtn.addEventListener("click", async () => {
+                  const newBadges = Array.from(card.querySelectorAll(`input[data-badge="${uid}"]:checked`)).map(c => c.value);
+                  const newBlocked = card.querySelector(`input[data-block="${uid}"]`).checked;
+                  const payload = { badges: newBadges, blocked: newBlocked };
+                  if (isAdmin) payload.role = card.querySelector(`select[data-role="${uid}"]`).value;
+                  await updateDoc(doc(window.fbDb, "users", uid), payload);
+                  saveBtn.textContent = "✅ Shranjeno!";
+                  setTimeout(() => saveBtn.textContent = "Shrani pravice / Save Rights", 2000);
+                });
+              }
+            });
+          }
+        } else {
+          document.getElementById("dispName").textContent = "Profil ni najden (UID: " + user.uid + ")";
         }
-      }
 
-      document.getElementById("editProfileForm").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const updates = { bio: document.getElementById("bioInput").value.trim() };
-        if (pendingPfpDataUrl) updates.pfp = pendingPfpDataUrl;
-        await updateDoc(userRef, updates);
-        document.getElementById("saveMsg").textContent = "Profil shranjen! / Profile saved!";
-      });
+        document.getElementById("editProfileForm").addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const updates = { bio: document.getElementById("bioInput").value.trim() };
+          if (pendingPfpDataUrl) updates.pfp = pendingPfpDataUrl;
+          await updateDoc(userRef, updates);
+          document.getElementById("saveMsg").textContent = "Profil shranjen! / Profile saved!";
+        });
+      } catch (err) {
+        document.getElementById("dispName").textContent = "Napaka / Error: " + err.message;
+      }
 
       document.getElementById("logoutBtn").addEventListener("click", async () => {
         await signOut(window.fbAuth);
@@ -171,3 +173,4 @@ nav_order: 92
     });
   }, 100);
 </script>
+
