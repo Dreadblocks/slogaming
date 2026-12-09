@@ -18,6 +18,12 @@ nav_exclude: true
     </label>
   </div>
 
+  <div id="moveBox" style="display:none; padding:10px; border:1px dashed #666; border-radius:6px; background:#1b1d24;">
+    <label style="font-weight:bold; cursor:pointer;">
+      <input type="checkbox" id="movePageCheck"> 🔀 Premakni / preimenuj stran pod nov naslov (Move page to new URL slug & leave redirect)
+    </label>
+  </div>
+
   <details open style="border:1px solid #444; padding:10px; border-radius:6px;">
     <summary style="cursor:pointer; font-weight:bold;">📋 Podatki za Infobox / Infobox Metadata</summary>
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px;">
@@ -33,15 +39,15 @@ nav_exclude: true
   </details>
 
   <label>🇸🇮 Vsebina v slovenščini / Slovenian Content *
-    <textarea id="pgContentSl" rows="9" required placeholder="Opis igre/DVD-ja v slovenščini, razlike z izvirnikom, viri..." style="width:100%; padding:10px; font-family:monospace;"></textarea>
+    <textarea id="pgContentSl" rows="9" required style="width:100%; padding:10px; font-family:monospace;"></textarea>
   </label>
 
   <label>🇬🇧 Vsebina v angleščini / English Content *
-    <textarea id="pgContentEn" rows="9" required placeholder="Game/DVD description in English, comparison with original release, sources..." style="width:100%; padding:10px; font-family:monospace;"></textarea>
+    <textarea id="pgContentEn" rows="9" required style="width:100%; padding:10px; font-family:monospace;"></textarea>
   </label>
 
   <button type="submit" style="padding:11px; background:#2ea44f; color:#fff; border:none; border-radius:6px; font-weight:bold; cursor:pointer;">
-    💾 Objavi slovensko in angleško stran / Publish Both Pages
+    💾 Objavi / Shrani stran (Publish / Save)
   </button>
 </form>
 
@@ -50,21 +56,25 @@ nav_exclude: true
   const editSlug = params.get("slug");
   const returnLang = params.get("lang") || "sl";
 
+  function slugify(str) {
+    return str.toLowerCase().replace(/[^a-z0-9čšž]+/g, "-").replace(/^-|-$/g, "");
+  }
+
   const waitEd = setInterval(() => {
     if (!window.fbFns || !window.fbAuth || !window.fbDb) return;
     clearInterval(waitEd);
     const { onAuthStateChanged, doc, getDoc, setDoc } = window.fbFns;
 
     onAuthStateChanged(window.fbAuth, async (user) => {
-      if (!user) {
-        window.location.href = "/slogaming/login.html";
-        return;
-      }
+      if (!user) { window.location.href = "/slogaming/login.html"; return; }
       const userSnap = await getDoc(doc(window.fbDb, "users", user.uid));
-      const editorUsername = userSnap.exists() ? (userSnap.data().username || "Uporabnik") : "Uporabnik";
+      const uData = userSnap.exists() ? userSnap.data() : {};
+      if (uData.blocked) { alert("Vaš račun je blokiran / Your account is blocked."); return; }
+      const editorUsername = uData.username || "Uporabnik";
 
       if (editSlug) {
-        document.getElementById("editorHeading").textContent = "✏️ Uredi stran / Edit Page";
+        document.getElementById("editorHeading").textContent = "✏️ Uredi ali premakni stran / Edit or Move Page";
+        document.getElementById("moveBox").style.display = "block";
         const snap = await getDoc(doc(window.fbDb, "pages", editSlug));
         if (snap.exists()) {
           const d = snap.data();
@@ -87,9 +97,11 @@ nav_exclude: true
         e.preventDefault();
         const titleSl = document.getElementById("pgTitleSl").value.trim();
         const titleEn = document.getElementById("pgTitleEn").value.trim();
-        const slug = editSlug || titleSl.toLowerCase().replace(/[^a-z0-9čšž]+/g, "-").replace(/^-|-$/g, "");
-        await setDoc(doc(window.fbDb, "pages", slug), {
-          slug,
+        const shouldMove = editSlug && document.getElementById("movePageCheck").checked;
+        const targetSlug = (!editSlug || shouldMove) ? slugify(titleSl) : editSlug;
+
+        await setDoc(doc(window.fbDb, "pages", targetSlug), {
+          slug: targetSlug,
           title: titleSl,
           title_sl: titleSl,
           title_en: titleEn,
@@ -103,14 +115,26 @@ nav_exclude: true
           languages: document.getElementById("ibLang").value.trim(),
           status_sl: document.getElementById("ibStatusSl").value.trim(),
           status_en: document.getElementById("ibStatusEn").value.trim(),
+          redirectTo: null,
           updatedBy: editorUsername,
           updatedAt: new Date().toISOString()
         });
+
+        // If moved to a new slug, leave an automatic redirect at the old slug
+        if (shouldMove && targetSlug !== editSlug) {
+          await setDoc(doc(window.fbDb, "pages", editSlug), {
+            slug: editSlug,
+            title_sl: titleSl,
+            title_en: titleEn,
+            redirectTo: targetSlug,
+            updatedBy: editorUsername,
+            updatedAt: new Date().toISOString()
+          });
+        }
+
         const targetPage = returnLang === "en" ? "/slogaming/en/pages.html" : "/slogaming/strani.html";
-        window.location.href = targetPage + "?slug=" + encodeURIComponent(slug);
+        window.location.href = targetPage + "?slug=" + encodeURIComponent(targetSlug);
       });
     });
   }, 100);
 </script>
-
-
