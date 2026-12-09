@@ -89,12 +89,14 @@ nav_order: 4
               delBtn.style.display = "inline-block";
               delBtn.addEventListener("click", async () => {
                 if (!confirm("Are you sure you want to delete this page?")) return;
-                const { deleteDoc } = await import("https://gstatic.com" + "/firebasejs/10.14.1/firebase-firestore.js");
+                const { deleteDoc } = await import("https://gstatic.com");
                 await deleteDoc(doc(window.fbDb, "pages", slug));
                 window.location.href = "/slogaming/en/pages.html";
               });
             }
           });
+        } else {
+          window.location.replace("/slogaming/en/pages.html");
         }
       } else {
         const snap = await getDocs(collection(window.fbDb, "pages"));
@@ -112,6 +114,10 @@ nav_order: 4
         });
         if (count === 0) ul.innerHTML = '<li>No finished pages yet. Click <b>➕ Create New Page</b> at the top!</li>';
       }
+    })();
+  }, 100);
+</script>
+
     })();
   }, 100);
 </script>
