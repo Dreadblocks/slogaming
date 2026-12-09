@@ -59,6 +59,9 @@ nav_exclude: true
         window.location.href = "/slogaming/login.html";
         return;
       }
+      const userSnap = await getDoc(doc(window.fbDb, "users", user.uid));
+      const editorUsername = userSnap.exists() ? (userSnap.data().username || "Uporabnik") : "Uporabnik";
+
       if (editSlug) {
         document.getElementById("editorHeading").textContent = "✏️ Uredi stran / Edit Page";
         const snap = await getDoc(doc(window.fbDb, "pages", editSlug));
@@ -99,7 +102,7 @@ nav_exclude: true
           languages: document.getElementById("ibLang").value.trim(),
           status_sl: document.getElementById("ibStatusSl").value.trim(),
           status_en: document.getElementById("ibStatusEn").value.trim(),
-          updatedBy: user.email,
+          updatedBy: editorUsername,
           updatedAt: new Date().toISOString()
         });
         window.location.href = "/slogaming/strani.html?slug=" + encodeURIComponent(slug);
@@ -107,3 +110,4 @@ nav_exclude: true
     });
   }, 100);
 </script>
+
