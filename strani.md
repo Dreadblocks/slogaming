@@ -95,6 +95,8 @@ nav_order: 4
               });
             }
           });
+        } else {
+          window.location.replace("/slogaming/strani.html");
         }
       } else {
         const snap = await getDocs(collection(window.fbDb, "pages"));
@@ -116,6 +118,4 @@ nav_order: 4
   }, 100);
 </script>
 
-  }, 100);
-</script>
 
