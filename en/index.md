@@ -28,7 +28,7 @@ Throughout the years, Slovenia received many translated and localized PC games a
 ## Current Status & Things to Work On
 
 * **Cover Art & Images:** The official wiki logo is now live, while game/DVD box covers, disc scans, and screenshots are not uploaded yet—these will be added gradually as physical copies are scanned at 600 DPI or contributed by fellow collectors.
-* **Work in Progress & Discussions:** The wiki is actively growing as we expand game/DVD entries and verify disc data—all of which can be discussed openly on our **[Discussion / Issues board](https://github.com)**!
+* **Work in Progress & Discussions:** The wiki is actively growing as we expand game/DVD entries and verify disc data—all of which can be discussed openly on our **[Community Discussions board](discussions.html)**!
 
 ---
 
@@ -48,7 +48,7 @@ To keep the wiki accurate, respectful, and helpful for everyone, please follow t
 
 * **[Collector & Preservation Guide](guide.html)** — How to find physical copies without Bolha's paywalls, spot genuine in-game localizations, and create 1:1 dumps and 600 DPI scans.
 * **[PC Games Catalog](../pc-igre.html)** — Verified, preserved, and wanted Slovenian PC releases.
-* **[Dubbed DVDs Catalog](../dvd-ji.html)** — Verified Slovenian DVD titles and distributors.
+* **[Dubbed DVDs Catalog](dubbed-dvds.html)** — Verified Slovenian DVD titles and distributors.
 * **[Community Pages](../strani.html)** — All game and DVD entries created directly on the wiki.
-* **[Community Discussions](https://github.com)** — Discuss missing scans, metadata, and new discoveries.
+* **[Community Discussions](discussions.html)** — Discuss missing scans, metadata, and new discoveries.
 
