@@ -11,7 +11,7 @@ nav_exclude: true
 <form id="wikiEditorForm" style="display:flex; flex-direction:column; gap:14px; max-width:800px;">
   <div style="padding:10px; border:1px solid #444; border-radius:6px; background:#1b1d24; display:flex; gap:16px; flex-wrap:wrap;">
     <label style="cursor:pointer; font-weight:bold;">
-      <input type="radio" name="pageMode" value="published" checked> 📄 Končana stran / Finished Page (s kategorijami / with categories)
+      <input type="radio" name="pageMode" value="published" checked> 📄 Končana stran / Finished Page (z kategorijami / with categories)
     </label>
     <label style="cursor:pointer; font-weight:bold;">
       <input type="radio" name="pageMode" value="sandbox"> 🧪 Peskovnik / Sandbox Draft (brez kategorij / no categories)
@@ -20,10 +20,10 @@ nav_exclude: true
 
   <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
     <label>🇸🇮 Slovenski naslov / Slovenian Title *
-      <input type="text" id="pgTitleSl" required placeholder="Npr. Detektiv v Hiši Strahov" style="width:100%; padding:8px;">
+      <input type="text" id="pgTitleSl" required placeholder="Npr. Detektiv: Domišljijska pustolovščina" style="width:100%; padding:8px;">
     </label>
     <label>🇬🇧 Angleški naslov / English Title *
-      <input type="text" id="pgTitleEn" required placeholder="e.g. I Spy Spooky Mansion" style="width:100%; padding:8px;">
+      <input type="text" id="pgTitleEn" required placeholder="e.g. I Spy Fantasy (only if an official English release exists)" style="width:100%; padding:8px;">
     </label>
   </div>
 
@@ -65,6 +65,11 @@ nav_exclude: true
     <textarea id="pgContentEn" rows="9" required style="width:100%; padding:10px; font-family:monospace;"></textarea>
   </label>
 
+  <div style="padding:12px; border:1px solid #444; border-radius:6px; background:#1b1d24;">
+    <label style="font-weight:bold; display:block; margin-bottom:6px;">📝 Povzetek urejanja / Edit Summary (kaj ste spremenili in zakaj / what did you do and why) *</label>
+    <input type="text" id="editSummaryInput" required placeholder="Npr. Ustvarjena nova stran z opisom igranja in razlikami / Created new page with gameplay & regional differences" style="width:100%; padding:8px;">
+  </div>
+
   <button type="submit" style="padding:11px; background:#2ea44f; color:#fff; border:none; border-radius:6px; font-weight:bold; cursor:pointer;">
     💾 Objavi / Shrani stran (Publish / Save)
   </button>
@@ -104,6 +109,7 @@ nav_exclude: true
       const editorUsername = uData.username || "Uporabnik";
 
       let selectedCats = [];
+      let wasSandbox = false;
       async function loadCategoriesCheckboxes() {
         const catSnap = await getDocs(collection(window.fbDb, "categories"));
         const box = document.getElementById("existingCatsList");
@@ -160,6 +166,7 @@ nav_exclude: true
           document.getElementById("ibStatusEn").value = d.status_en || d.status || "";
           selectedCats = d.categories || [];
           if (d.isSandbox) {
+            wasSandbox = true;
             document.querySelector('input[name="pageMode"][value="sandbox"]').checked = true;
             updateModeVisibility();
           }
@@ -171,21 +178,20 @@ nav_exclude: true
         e.preventDefault();
         const isSandbox = document.querySelector('input[name="pageMode"]:checked').value === "sandbox";
         const titleSl = document.getElementById("pgTitleSl").value.trim();
-        const titleEn = document.getElementById("pgTitleEn").value.trim();
-        const shouldMove = editSlug && document.getElementById("movePageCheck").checked;
-        const targetSlug = (!editSlug || shouldMove) ? slugify(titleSl) : editSlug;
-
-        const finalCats = isSandbox
-          ? []
-          : Array.from(document.querySelectorAll(".catCheck:checked")).map(cb => cb.value);
-
-        await setDoc(doc(window.fbDb, "pages", targetSlug), {
-          slug: targetSlug,
-          isSandbox,
-          categories: finalCats,
-          title: titleSl,
-          title_sl: titleSl,
-          title_en: titleEn,
+const titleEn = document.getElementById("pgTitleEn").value.trim();
+const summary = document.getElementById("editSummaryInput").value.trim();
+const shouldMove = editSlug && document.getElementById("movePageCheck").checked;
+const targetSlug = (!editSlug || shouldMove) ? slugify(titleSl) : editSlug;
+const finalCats = isSandbox
+? []
+: Array.from(document.querySelectorAll(".catCheck:checked")).map(cb => cb.value);
+await setDoc(doc(window.fbDb, "pages", targetSlug), {
+slug: targetSlug,
+isSandbox,
+categories: finalCats,
+title: titleSl,
+title_sl: titleSl,
+title_en: titleEn,
 content_sl: document.getElementById("pgContentSl").value,
 content_en: document.getElementById("pgContentEn").value,
 original_title: document.getElementById("ibOrig").value.trim(),
@@ -200,6 +206,10 @@ redirectTo: null,
 updatedBy: editorUsername,
 updatedAt: new Date().toISOString()
 });
+let actionType = "edit";
+if (!editSlug) actionType = isSandbox ? "create_sandbox" : "create";
+else if (shouldMove && targetSlug !== editSlug) actionType = "move";
+else if (wasSandbox && !isSandbox) actionType = "publish_sandbox";
 if (shouldMove && targetSlug !== editSlug) {
 await setDoc(doc(window.fbDb, "pages", editSlug), {
 slug: editSlug,
@@ -210,6 +220,18 @@ updatedBy: editorUsername,
 updatedAt: new Date().toISOString()
 });
 }
+const logId = Date.now() + "_" + targetSlug;
+await setDoc(doc(window.fbDb, "logs", logId), {
+action: actionType,
+slug: targetSlug,
+oldSlug: shouldMove ? editSlug : null,
+title_sl: titleSl,
+title_en: titleEn,
+isSandbox,
+summary,
+user: editorUsername,
+timestamp: new Date().toISOString()
+});
 if (isSandbox) {
 window.location.href = (returnLang === "en" ? "/slogaming/en/sandbox.html" : "/slogaming/peskovnik.html") + "?slug=" + encodeURIComponent(targetSlug);
 } else {
