@@ -41,13 +41,14 @@ nav_exclude: true
   </label>
 
   <button type="submit" style="padding:11px; background:#2ea44f; color:#fff; border:none; border-radius:6px; font-weight:bold; cursor:pointer;">
-    💾 Objavi obe različici / Publish Both Languages
+    💾 Objavi slovensko in angleško stran / Publish Both Pages
   </button>
 </form>
 
 <script type="module">
   const params = new URLSearchParams(window.location.search);
   const editSlug = params.get("slug");
+  const returnLang = params.get("lang") || "sl";
 
   const waitEd = setInterval(() => {
     if (!window.fbFns || !window.fbAuth || !window.fbDb) return;
@@ -105,9 +106,11 @@ nav_exclude: true
           updatedBy: editorUsername,
           updatedAt: new Date().toISOString()
         });
-        window.location.href = "/slogaming/strani.html?slug=" + encodeURIComponent(slug);
+        const targetPage = returnLang === "en" ? "/slogaming/en/pages.html" : "/slogaming/strani.html";
+        window.location.href = targetPage + "?slug=" + encodeURIComponent(slug);
       });
     });
   }, 100);
 </script>
+
 
