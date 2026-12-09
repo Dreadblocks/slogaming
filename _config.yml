@@ -7,6 +7,9 @@ plugins:
 url: "https://github.io"
 baseurl: "/slogaming"
 
+logo: "/assets/images/logo.png"
+favicon_ico: "/assets/images/favicon.png"
+
 search_enabled: true
 color_scheme: dark
 aux_links:
@@ -20,3 +23,4 @@ gh_edit_link_text: "Prijava / Uredi to stran na GitHubu (Log in & Edit)"
 gh_edit_repository: "https://github.com"
 gh_edit_branch: "main"
 gh_edit_view_mode: "tree"
+
