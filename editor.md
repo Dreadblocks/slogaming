@@ -20,10 +20,10 @@ nav_exclude: true
 
   <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
     <label>🇸🇮 Slovenski naslov / Slovenian Title *
-      <input type="text" id="pgTitleSl" required placeholder="Npr. Vike Viking 2: Zviti načrt" style="width:100%; padding:8px;">
+      <input type="text" id="pgTitleSl" required placeholder="Npr. Detektiv v Hiši Strahov" style="width:100%; padding:8px;">
     </label>
     <label>🇬🇧 Angleški naslov / English Title *
-      <input type="text" id="pgTitleEn" required placeholder="e.g. Vicky the Viking 2: A Clever Plan" style="width:100%; padding:8px;">
+      <input type="text" id="pgTitleEn" required placeholder="e.g. I Spy Spooky Mansion" style="width:100%; padding:8px;">
     </label>
   </div>
 
