@@ -1,7 +1,10 @@
 {% include firebase.html %}
 
 <div id="wikiAuthBar" style="display:none; width:100%; padding:8px 16px; background:#1b1d24; border-bottom:1px solid #333; gap:10px; flex-wrap:wrap; align-items:center;">
-  <span id="wikiBarUser" style="font-weight:bold; color:#fff; margin-right:6px;"></span>
+  <a href="/slogaming/account.html" style="display:flex; align-items:center; gap:8px; text-decoration:none; color:#fff; font-weight:bold; margin-right:6px;">
+    <img id="wikiBarPfp" src="data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='28' height='28' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='14' fill='%2330363d'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23ccc' font-family='sans-serif' font-size='14'%3E%3F%3C/text%3E%3C/svg%3E" alt="PFP" style="width:28px; height:28px; border-radius:50%; object-fit:cover; border:1px solid #555;">
+    <span id="wikiBarUser">Nalaganje...</span>
+  </a>
   <a href="/slogaming/editor.html" style="padding:5px 11px; background:#8957e5; color:#fff; border-radius:5px; text-decoration:none; font-weight:bold; font-size:0.85em;">
     ➕ Ustvari novo stran / Create New Page
   </a>
@@ -19,17 +22,26 @@
   document.getElementById("btnEditWiki").href = "/slogaming/editor.html?slug=" + encodeURIComponent(activeSlug);
 
   const waitAuthBar = setInterval(() => {
-    if (!window.fbFns || !window.fbAuth) return;
+    if (!window.fbFns || !window.fbAuth || !window.fbDb) return;
     clearInterval(waitAuthBar);
-    window.fbFns.onAuthStateChanged(window.fbAuth, (user) => {
+    const { onAuthStateChanged, doc, getDoc } = window.fbFns;
+    onAuthStateChanged(window.fbAuth, async (user) => {
       const bar = document.getElementById("wikiAuthBar");
       if (user) {
         bar.style.display = "flex";
-        document.getElementById("wikiBarUser").textContent = "👤 " + (user.email || "Prijavljen / Logged in");
+        const snap = await getDoc(doc(window.fbDb, "users", user.uid));
+        if (snap.exists()) {
+          const u = snap.data();
+          document.getElementById("wikiBarUser").textContent = u.username || "Uporabnik";
+          if (u.pfp) document.getElementById("wikiBarPfp").src = u.pfp;
+        } else {
+          document.getElementById("wikiBarUser").textContent = "Uporabnik";
+        }
       } else {
         bar.style.display = "none";
       }
     });
   }, 100);
 </script>
+
 
