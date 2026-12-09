@@ -18,6 +18,7 @@ nav_order: 4
   </table>
   <h1 id="dynTitle"></h1>
   <div id="dynBody" style="white-space:pre-wrap; line-height:1.6;"></div>
+  <div id="dynGallery" style="clear:both; margin-top:20px; display:flex; gap:12px; flex-wrap:wrap;"></div>
   <div id="dynCats" style="clear:both; margin-top:20px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;"></div>
   <p style="margin-top:14px; font-size:0.85em; color:#aaa;" id="dynMeta"></p>
   <p><a href="/slogaming/en/pages.html">← Back to All English Pages</a></p>
@@ -55,7 +56,7 @@ nav_order: 4
           document.getElementById("ibHead").textContent = title;
           document.getElementById("dynBody").textContent = d.content_en || d.content_sl || d.content;
           document.getElementById("dynMeta").textContent = "Last edited by: " + (d.updatedBy || "User");
-          const imgRow = `<tr><td colspan="2" style="padding:9px; text-align:center; border-bottom:1px solid #333; color:#aaa;">${d.image ? `<img src="${d.image}" style="max-width:100%; border-radius:4px;">` : "<em>[Cover Art Pending 600 DPI Scan]</em>"}</td></tr>`;
+          const imgRow = `<tr><td colspan="2" style="padding:9px; text-align:center; border-bottom:1px solid #333; color:#aaa;">${d.image ? `<a href="${d.image}" target="_blank"><img src="${d.image}" alt="${title}" style="max-width:100%; max-height:280px; border-radius:4px;"></a>` : "<em>[Cover Art Pending 600 DPI Scan]</em>"}</td></tr>`;
           const rows = [
             ["Original Title", d.original_title],
             ["Developer", d.developer],
@@ -66,6 +67,9 @@ nav_order: 4
             ["Status", d.status_en || d.status_sl || d.status]
           ].filter(r => r[1]);
           document.getElementById("ibBody").innerHTML = imgRow + rows.map(r => `<tr><th style="padding:6px 9px; text-align:left; border-bottom:1px solid #333;">${r[0]}</th><td style="padding:6px 9px; border-bottom:1px solid #333;">${r[1]}</td></tr>`).join("");
+          if (d.gallery && d.gallery.length) {
+            document.getElementById("dynGallery").innerHTML = d.gallery.map(src => `<a href="${src}" target="_blank"><img src="${src}" style="max-height:180px; border-radius:6px; border:1px solid #444;"></a>`).join("");
+          }
           if (!d.isSandbox && d.categories && d.categories.length) {
             const catBox = document.getElementById("dynCats");
             catBox.innerHTML = "<b>🏷️ Categories:</b>";
@@ -111,4 +115,3 @@ nav_order: 4
     })();
   }, 100);
 </script>
-
