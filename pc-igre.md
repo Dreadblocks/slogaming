@@ -61,8 +61,8 @@ Spodnji seznam združuje preverjene slovenske lokalizacije PC iger iz 90-ih in 2
 | Slovenski naslov | Izvirni naslov | Izvirni razvijalec / založnik | Jezik na disku | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Vike Viking 2: Zviti načrt** | *Wickie und die starken Männer: Ein schlauer Plan* | Tivola (DE) | SLO / ENG | **V lasti (Preverjeno)** |
-| **Vike Viking: Velika preizkušnja** | *Wickie und die starken Männer: Die Mutprobe* | Tivola / Junior Interactive | SLO | Iskano |
-| **Timijeve podvodne dogodivščine** | *Timmy's Sea Adventure* | Compedia (IL) | SLO | **Imam CD (Iščem škatlo)** |
+| **Vike Viking: Velika preizkušnja** | *Wickie und die starken Männer: Die Mutprobe* | Tivola / Junior Interactive | SLO / ENG | Iskano |
+| **Timijeve podvodne dogodivščine** | *Timmy's Sea Adventure* | Compedia (IL) | SLO / ENG| **Imam CD (Iščem škatlo)** |
 | **Timi: Lovec na sanje** | *Timmy: The Dream Hunter* | Compedia (IL) | SLO | Iskano |
 | **Timi v živalskem vrtu** | *Timmy at the Zoo* | Compedia (IL) | SLO | Iskano |
 | **Prigode čebelice Maje: Huda nevihta** | *Die Biene Maja: Das große Gewitter* (*What a Thunderstorm!*) | Tivola / Junior Interactive | SLO | Iskano (brezhiben izvod) |
