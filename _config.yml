@@ -18,9 +18,6 @@ aux_links:
   "Slo-Tech Raziskovalna Tema":
     - "https://slo-tech.com/forum/t858904#crta"
 
-gh_edit_link: true
-gh_edit_link_text: "Prijava / Uredi to stran na GitHubu (Log in & Edit)"
-gh_edit_repository: "https://github.com"
-gh_edit_branch: "main"
-gh_edit_view_mode: "tree"
+gh_edit_link: false
+
 
